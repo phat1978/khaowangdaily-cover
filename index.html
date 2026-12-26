@@ -96,7 +96,7 @@
 
       <button id="btnDownloadTopWebp" class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-md active:scale-95 transition-all" title="บันทึก WebP ขนาดเบา สำหรับขึ้นเว็บ">
         <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-        <span>WebP (เว็บ)</span>
+        <span id="topWebpLabel">WebP (เว็บ)</span>
       </button>
 
       <button id="btnDownloadTopJpg" class="inline-flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-[#b31929] to-[#c41e3a] hover:from-[#c41e3a] hover:to-rose-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-rose-950/40 active:scale-95 transition-all" title="บันทึก JPG สำหรับโซเชียล">
@@ -622,6 +622,21 @@
 
       <!-- STICKY FOOTER: EXPORT BUTTONS -->
       <div class="p-3.5 bg-slate-950/95 border-t border-slate-800 space-y-2 shrink-0">
+        <!-- WebP Quality Slider (70-95%) + Estimated Size -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <label for="sliderWebpQuality" class="text-slate-300 font-semibold flex items-center gap-1.5">
+              <i data-lucide="gauge" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>คุณภาพ WebP (ขึ้นเว็บ)</span>
+            </label>
+            <div class="flex items-center gap-2 font-mono">
+              <span id="webpEstSize" class="text-slate-400 text-[10px]">~— KB</span>
+              <span id="webpQualityVal" class="text-emerald-300 font-bold">83%</span>
+            </div>
+          </div>
+          <input id="sliderWebpQuality" type="range" min="70" max="95" step="1" value="83" class="w-full accent-emerald-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+        </div>
+
         <!-- ปุ่มส่งออกคู่ (Web 16:9 + Social 4:5) -->
         <button id="btnExportBundle" class="w-full py-2.5 px-3 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs active:scale-[0.98] transition-all cursor-pointer" title="บันทึกทั้งภาพเว็บ 16:9 (WebP) และภาพเพจ 4:5 (JPG) พร้อมกัน">
           <i data-lucide="layers" class="w-4 h-4"></i>
@@ -636,7 +651,7 @@
           
           <button id="btnDownloadWebp" class="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-1.5 text-xs active:scale-[0.98] transition-all cursor-pointer">
             <i data-lucide="globe" class="w-3.5 h-3.5 stroke-[2.5]"></i>
-            <span>WebP (ขึ้นเว็บ)</span>
+            <span id="footerWebpLabel">WebP (ขึ้นเว็บ)</span>
           </button>
         </div>
 
@@ -666,6 +681,12 @@
     const modeTitle = document.getElementById('modeTitle');
     const imageUpload = document.getElementById('imageUpload');
 
+    const sliderWebpQuality = document.getElementById('sliderWebpQuality');
+    const webpQualityVal = document.getElementById('webpQualityVal');
+    const webpEstSize = document.getElementById('webpEstSize');
+    const topWebpLabel = document.getElementById('topWebpLabel');
+    const footerWebpLabel = document.getElementById('footerWebpLabel');
+
     let currentTpl = "cover";
     let currentRatio = "4:5";
     let coverPos = "bottom";
@@ -686,6 +707,32 @@
     let isDragging = false;
     let startPointerX = 0;
     let startPointerY = 0;
+    let sizeEstimateTimer = null;
+
+    function getWebpQuality() {
+      const pct = sliderWebpQuality ? parseInt(sliderWebpQuality.value, 10) : 83;
+      return Math.min(0.95, Math.max(0.70, pct / 100));
+    }
+
+    function updateWebpSizeEstimate() {
+      if (!canvasWidth || !canvasHeight) return;
+      clearTimeout(sizeEstimateTimer);
+      sizeEstimateTimer = setTimeout(() => {
+        const q = getWebpQuality();
+        const dataUrl = canvas.toDataURL('image/webp', q);
+        const base64Length = dataUrl.length - (dataUrl.indexOf(',') + 1);
+        const approxBytes = Math.max(0, Math.floor((base64Length * 3) / 4));
+        const kb = (approxBytes / 1024).toFixed(0);
+        if (webpEstSize) {
+          webpEstSize.textContent = `~${kb} KB`;
+          webpEstSize.className = approxBytes > 250 * 1024
+            ? 'text-amber-300 text-[10px] font-semibold'
+            : 'text-emerald-300/90 text-[10px]';
+        }
+        if (topWebpLabel) topWebpLabel.textContent = `WebP (~${kb}KB)`;
+        if (footerWebpLabel) footerWebpLabel.textContent = `WebP (~${kb}KB)`;
+      }, 140);
+    }
 
     // Tab Switcher
     function switchTab(tabName) {
@@ -963,6 +1010,7 @@
 
       if (currentTpl === 'ad-bbc') {
         renderAdBbcTemplate();
+        updateWebpSizeEstimate();
         return;
       }
 
@@ -985,6 +1033,8 @@
       if (currentTpl !== 'clean-text') {
         drawCredit();
       }
+
+      updateWebpSizeEstimate();
     }
 
     function renderAdBbcTemplate() {
@@ -1560,6 +1610,12 @@
     sliderZoom.addEventListener('input', (e) => { syncZoomUI(e.target.value); render(); });
     quickSliderZoom.addEventListener('input', (e) => { syncZoomUI(e.target.value); render(); });
 
+    // WebP Quality Slider
+    sliderWebpQuality.addEventListener('input', (e) => {
+      webpQualityVal.textContent = `${e.target.value}%`;
+      updateWebpSizeEstimate();
+    });
+
     document.getElementById('btnResetPhotoPos').addEventListener('click', () => {
       imgOffsetX = 0; imgOffsetY = 0; imgRotation = 0;
       syncZoomUI(1.0);
@@ -1629,8 +1685,9 @@
       link.download = `kwd-${currentTpl}-${ratioName}-${Date.now()}.${format}`;
       
       if (format === 'webp') {
-        link.href = canvas.toDataURL('image/webp', 0.90);
-        if (!silent) showToast("ดาวน์โหลด WebP (ไฟล์เบา เหมาะกับเว็บ) สำเร็จ!");
+        const q = getWebpQuality();
+        link.href = canvas.toDataURL('image/webp', q);
+        if (!silent) showToast(`ดาวน์โหลด WebP (คุณภาพ ${Math.round(q * 100)}%) สำเร็จ!`);
       } else if (format === 'png') {
         link.href = canvas.toDataURL('image/png');
         if (!silent) showToast("ดาวน์โหลด PNG สำเร็จ!");
@@ -1668,7 +1725,7 @@
             updateControlPanels();
             render();
           }
-          showToast("ส่งออกครบชุดแล้ว (เว็บ 16:9 WebP + เพจ 4:5 JPG)");
+          showToast(`ส่งออกครบชุดแล้ว (16:9 WebP ${Math.round(getWebpQuality() * 100)}% + 4:5 JPG)`);
         }, 300);
       }, 300);
     });
