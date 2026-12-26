@@ -52,7 +52,7 @@
     }
     @media (min-width: 1024px) {
       #coverCanvas {
-        max-height: 82vh !important;
+        max-height: 78vh !important;
         max-width: 95% !important;
       }
     }
@@ -84,7 +84,6 @@
         <button type="button" id="topQuickAd" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">แบนเนอร์ 300×250</button>
       </div>
 
-      <!-- ปุ่มลิงก์ข้ามไปหน้าแปลงไฟล์ WebP แบบกลุ่ม (คลังที่ 2) -->
       <a href="https://phat1978.github.io/khaowangdaily-photo-webp/" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/40 transition shadow-sm active:scale-95" title="เปิดระบบแปลงไฟล์ WebP แบบกลุ่ม (3-5+ ภาพ)">
         <i data-lucide="images" class="w-4 h-4 text-emerald-400"></i>
         <span class="hidden sm:inline">แปลงไฟล์ WebP</span>
@@ -137,461 +136,514 @@
         </div>
       </div>
 
-      <div class="w-full flex items-center justify-between mt-2 px-3 text-xs text-slate-400 max-w-5xl">
-        <span class="hidden sm:inline">💡 ลากไฟล์รูปมาวาง หรือแตะเลื่อนจัดตำแหน่งรูปภาพ</span>
-        <span class="sm:hidden">💡 แตะหรือลากบนรูปเพื่อจัดตำแหน่งภาพ</span>
-        <div class="flex items-center gap-3">
+      <!-- Quick Zoom & Photo Actions Bar Under Canvas -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-3 mt-2.5 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/80 text-xs text-slate-400 max-w-5xl">
+        <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
+          <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
+          <input id="quickSliderZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-28 sm:w-40 accent-rose-600 h-1 bg-slate-700 rounded cursor-pointer">
+          <span id="quickZoomVal" class="font-mono text-slate-200 text-[11px] w-10">100%</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
           <label for="imageUpload" class="text-rose-400 hover:text-rose-300 font-semibold cursor-pointer underline flex items-center gap-1">
             <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> เลือกรูป
           </label>
-          <button id="btnResetPhotoPos" class="text-slate-400 hover:text-white underline cursor-pointer">
-            จัดกึ่งกลาง
+          <button id="btnResetPhotoPos" class="text-slate-300 hover:text-white underline cursor-pointer">
+            รีเซ็ตภาพ
           </button>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT PANEL: Controls -->
-    <aside class="w-full lg:w-[460px] xl:w-[490px] bg-slate-900 flex flex-col lg:overflow-y-auto border-t lg:border-t-0 lg:border-l border-slate-800/80 shrink-0">
-      <div class="p-4 lg:p-6 space-y-6">
+    <!-- RIGHT PANEL: Tabbed Controls -->
+    <aside class="w-full lg:w-[460px] xl:w-[490px] bg-slate-900 flex flex-col lg:overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-800/80 shrink-0">
+      
+      <!-- TAB NAVIGATION -->
+      <div class="grid grid-cols-3 gap-1 p-2.5 bg-slate-950/90 border-b border-slate-800 shrink-0">
+        <button type="button" data-tab="style" class="ctrl-tab-btn active-tab flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold bg-[#b31929] text-white transition">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          <span>1. รูปแบบ</span>
+        </button>
+        <button type="button" data-tab="text" class="ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="type" class="w-3.5 h-3.5"></i>
+          <span>2. ข้อความ</span>
+        </button>
+        <button type="button" data-tab="media" class="ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>3. ภาพ/เครดิต</span>
+        </button>
+      </div>
 
-        <!-- TEMPLATE SELECTOR -->
-        <div class="space-y-2 p-3.5 rounded-2xl border border-rose-500/30 bg-slate-950/80 shadow-md">
-          <label class="text-xs font-bold uppercase tracking-wider text-rose-300 flex items-center justify-between">
-            <span class="flex items-center gap-1.5">
-              <i data-lucide="layout-grid" class="w-4 h-4 text-rose-500"></i> เลือกเทมเพลต (Template Style)
-            </span>
-          </label>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" data-tpl="cover" class="tpl-btn active-tpl p-2 rounded-xl border border-rose-600 bg-rose-600/20 text-rose-200 font-semibold text-xs text-left transition">
-              <div class="font-bold">1. ภาพข่าว / ปกข่าว</div>
-              <div class="text-[10px] text-slate-400 font-normal">คลีนเว็บ หรือ ใส่พาดหัว</div>
-            </button>
-            <button type="button" data-tpl="split" class="tpl-btn p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
-              <div class="font-bold">2. สไลด์เนื้อหา (Split)</div>
-              <div class="text-[10px] text-slate-400 font-normal">แบ่งครึ่งข้อความ & รูป</div>
-            </button>
-            <button type="button" data-tpl="clean-text" class="tpl-btn p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
-              <div class="font-bold">3. สไลด์ข้อความล้วน</div>
-              <div class="text-[10px] text-slate-400 font-normal">พื้นหลังขาว คมชัด 100%</div>
-            </button>
-            <button type="button" data-tpl="quote" class="tpl-btn p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
-              <div class="font-bold">4. สไลด์โควทคำพูด</div>
-              <div class="text-[10px] text-slate-400 font-normal">เครื่องหมายคำพูด “ ใหญ่</div>
-            </button>
-            <button type="button" data-tpl="location" class="tpl-btn p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
-              <div class="font-bold">5. สถานที่และวันที่</div>
-              <div class="text-[10px] text-slate-400 font-normal">จุดแดง ■ ระบุพิกัดข่าว</div>
-            </button>
-            <button type="button" data-tpl="ad-bbc" class="tpl-btn p-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 font-semibold text-xs text-left transition">
-              <div class="font-bold flex items-center gap-1">6. แบนเนอร์ 300×250 ✨</div>
-              <div class="text-[10px] text-amber-300/80 font-normal">สไตล์ BBC (600×500 Retina)</div>
-            </button>
-          </div>
-        </div>
+      <!-- SCROLLABLE TAB CONTENT -->
+      <div class="flex-1 lg:overflow-y-auto p-4 lg:p-5 space-y-5">
 
-        <!-- ASPECT RATIO -->
-        <div id="aspectRatioBox" class="space-y-2">
-          <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-            <i data-lucide="proportions" class="w-4 h-4 text-[#b31929]"></i> สัดส่วนรูปภาพ
-          </label>
-          <div class="grid grid-cols-4 gap-2">
-            <button type="button" data-ratio="4:5" class="ratio-btn active-ratio flex flex-col items-center justify-center p-2 rounded-xl border border-rose-600 bg-rose-600/15 text-rose-200 font-semibold text-xs transition">
-              <span class="font-bold text-sm">4:5</span>
-              <span class="text-[10px] text-slate-300">โซเชียล</span>
-            </button>
-            <button type="button" data-ratio="16:9" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
-              <span class="font-bold text-sm">16:9</span>
-              <span class="text-[10px] text-emerald-400">ปกเว็บคลีน</span>
-            </button>
-            <button type="button" data-ratio="3:2" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
-              <span class="font-bold text-sm">3:2</span>
-              <span class="text-[10px] text-amber-300">เนื้อหาข่าว</span>
-            </button>
-            <button type="button" data-ratio="1:1" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
-              <span class="font-bold text-sm">1:1</span>
-              <span class="text-[10px] text-sky-300">จัตุรัสคลีน</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 1. SETTINGS: COVER SLIDE -->
-        <div id="panelCover" class="space-y-4">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="type" class="w-4 h-4 text-[#b31929]"></i> ข้อความพาดหัวข่าว (1-4 บรรทัด)
-            </label>
-            <div class="flex items-center gap-1 text-[11px]">
-              <button type="button" id="btnCoverTop" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-800 text-slate-300">บน</button>
-              <button type="button" id="btnCoverBottom" class="px-2 py-0.5 rounded border border-rose-500 bg-rose-500/20 text-rose-200">ล่าง</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-slate-950/70 p-2.5 rounded-xl border border-slate-800 text-xs">
-            <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 font-medium">
-              <input type="checkbox" id="checkAccentBar" checked class="accent-[#b31929] w-4 h-4 rounded">
+        <!-- TAB 1: STYLE (TEMPLATE & RATIO) -->
+        <div id="tabPanelStyle" class="tab-panel space-y-5">
+          <!-- TEMPLATE SELECTOR -->
+          <div class="space-y-2 p-3.5 rounded-2xl border border-rose-500/30 bg-slate-950/80 shadow-md">
+            <label class="text-xs font-bold uppercase tracking-wider text-rose-300 flex items-center justify-between">
               <span class="flex items-center gap-1.5">
-                <span class="w-2.5 h-4 bg-[#b31929] rounded-none inline-block"></span>
-                แถบสีแดงชิดซ้าย (BBC Accent Bar)
+                <i data-lucide="layout-grid" class="w-4 h-4 text-rose-500"></i> เลือกเทมเพลต (Template Style)
               </span>
             </label>
-            <input type="color" id="inputAccentColor" value="#b31929" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" title="เลือกสีแถบข้าง">
-          </div>
-
-          <!-- บรรทัดที่ 1 -->
-          <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-white font-semibold">บรรทัดที่ 1</span>
-              <div class="flex items-center gap-2">
-                <input type="color" id="inputLine1Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
-                <span id="line1SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
-                <input id="sliderLine1Size" type="range" min="30" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
-              </div>
-            </div>
-            <input type="text" id="inputLine1" value="หัวหินน้ำทะเลเบียด" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
-          </div>
-
-          <!-- บรรทัดที่ 2 -->
-          <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-white font-semibold">บรรทัดที่ 2</span>
-              <div class="flex items-center gap-2">
-                <input type="color" id="inputLine2Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
-                <span id="line2SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
-                <input id="sliderLine2Size" type="range" min="30" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
-              </div>
-            </div>
-            <input type="text" id="inputLine2" value="แนวยาว 4 กิโลเมตร" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
-          </div>
-
-          <!-- บรรทัดที่ 3 -->
-          <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-slate-200 font-semibold">บรรทัดที่ 3</span>
-              <div class="flex items-center gap-2">
-                <input type="color" id="inputLine3Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
-                <span id="line3SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
-                <input id="sliderLine3Size" type="range" min="20" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
-              </div>
-            </div>
-            <input type="text" id="inputLine3" value="ชาวบ้านแห่จับสัตว์น้ำคึกคัก" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
-          </div>
-
-          <!-- บรรทัดที่ 4 -->
-          <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
-            <div class="flex items-center justify-between">
-              <span class="text-xs text-rose-300 font-semibold">บรรทัดที่ 4 (เว้นว่างได้)</span>
-              <div class="flex items-center gap-2">
-                <input type="color" id="inputLine4Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
-                <span id="line4SizeVal" class="text-[10px] text-slate-400 font-mono">48px</span>
-                <input id="sliderLine4Size" type="range" min="20" max="100" value="48" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
-              </div>
-            </div>
-            <input type="text" id="inputLine4" value="" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" placeholder="เว้นว่างได้ถ้ามี 3 บรรทัด">
-          </div>
-
-          <!-- เลือกฟอนต์ & Y-Offset -->
-          <div class="grid grid-cols-2 gap-3 pt-1">
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">ฟอนต์ตัวหนังสือ</label>
-              <select id="selectFont" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none">
-                <option value="Prompt" selected>Prompt (โมเดิร์น BBC)</option>
-                <option value="Bai Jamjuree">Bai Jamjuree (คมชัด)</option>
-                <option value="Kanit">Kanit (มาตรฐานข่าว)</option>
-                <option value="Sarabun">Sarabun (สุภาพ ชัดเจน)</option>
-              </select>
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>เลื่อนขึ้น-ลง (Y-Offset)</span>
-                <span id="textTopVal" class="font-mono text-slate-300">0px</span>
-              </div>
-              <input id="sliderTextTop" type="range" min="-300" max="300" step="5" value="0" class="w-full accent-rose-600 h-1.5 bg-slate-800 rounded mt-2">
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" data-tpl="cover" class="tpl-btn active-tpl p-2.5 rounded-xl border border-rose-600 bg-rose-600/20 text-rose-200 font-semibold text-xs text-left transition">
+                <div class="font-bold">1. ภาพข่าว / ปกข่าว</div>
+                <div class="text-[10px] text-slate-400 font-normal">คลีนเว็บ หรือ ใส่พาดหัว</div>
+              </button>
+              <button type="button" data-tpl="split" class="tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
+                <div class="font-bold">2. สไลด์เนื้อหา (Split)</div>
+                <div class="text-[10px] text-slate-400 font-normal">แบ่งครึ่งข้อความ & รูป</div>
+              </button>
+              <button type="button" data-tpl="clean-text" class="tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
+                <div class="font-bold">3. สไลด์ข้อความล้วน</div>
+                <div class="text-[10px] text-slate-400 font-normal">พื้นหลังขาว คมชัด 100%</div>
+              </button>
+              <button type="button" data-tpl="quote" class="tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
+                <div class="font-bold">4. สไลด์โควทคำพูด</div>
+                <div class="text-[10px] text-slate-400 font-normal">เครื่องหมายคำพูด “ ใหญ่</div>
+              </button>
+              <button type="button" data-tpl="location" class="tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
+                <div class="font-bold">5. สถานที่และวันที่</div>
+                <div class="text-[10px] text-slate-400 font-normal">จุดแดง ■ ระบุพิกัดข่าว</div>
+              </button>
+              <button type="button" data-tpl="ad-bbc" class="tpl-btn p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 font-semibold text-xs text-left transition">
+                <div class="font-bold flex items-center gap-1">6. แบนเนอร์ 300×250 ✨</div>
+                <div class="text-[10px] text-amber-300/80 font-normal">สไตล์ BBC (600×500 Retina)</div>
+              </button>
             </div>
           </div>
-        </div>
 
-        <!-- 2. SETTINGS: SPLIT SLIDE -->
-        <div id="panelSplit" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-slate-200">การจัดวางข้อความ & รูป</label>
-            <select id="selectSplitOrder" class="bg-slate-900 border border-slate-700 text-xs px-2 py-1 rounded-lg text-slate-200">
-              <option value="text-top">ข้อความบน / รูปภาพล่าง</option>
-              <option value="text-bottom">รูปภาพบน / ข้อความล่าง</option>
-            </select>
-          </div>
-          <textarea id="inputSplitText" rows="6" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
-          <div class="flex items-center justify-between text-xs">
-            <label class="flex items-center gap-1.5 text-slate-300">
-              <input type="checkbox" id="checkSplitArrow" checked class="accent-[#b31929] rounded">
-              <span>แสดงลูกศรขวา ( > )</span>
+          <!-- ASPECT RATIO -->
+          <div id="aspectRatioBox" class="space-y-2 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              <i data-lucide="proportions" class="w-4 h-4 text-[#b31929]"></i> สัดส่วนรูปภาพ
             </label>
-            <button type="button" id="btnSplitAddBullet" class="text-[11px] text-rose-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">+ หัวข้อ (•)</button>
-          </div>
-        </div>
-
-        <!-- 3. SETTINGS: CLEAN TEXT SLIDE -->
-        <div id="panelCleanText" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-          <label class="text-xs font-bold text-slate-200">ข้อความบนพื้นหลังสีขาว 100%</label>
-          <textarea id="inputCleanText" rows="7" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
-        </div>
-
-        <!-- 4. SETTINGS: QUOTE SLIDE -->
-        <div id="panelQuote" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-          <label class="text-xs font-bold text-slate-200">ข้อความคำพูด (Quote)</label>
-          <textarea id="inputQuoteBody" rows="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
-          <input type="text" id="inputQuoteAuthor" value="ดร.เมลาเนี สโลน" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-          <input type="text" id="inputQuoteRole" value="มหาวิทยาลัยเคมบริดจ์" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-        </div>
-
-        <!-- 5. SETTINGS: LOCATION & DATE TAG -->
-        <div id="panelLocation" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-          <label class="text-xs font-bold text-slate-200">สถานที่และวันที่รายงานข่าว</label>
-          <div class="space-y-2">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 bg-[#b31929] inline-block shrink-0"></span>
-              <input type="text" id="inputLocName" value="จ.กาลิมันตันใต้, อินโดนีเซีย" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold">
-            </div>
-            <input type="text" id="inputLocDate" value="24 ต.ค. 2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
-          </div>
-        </div>
-
-        <!-- 6. SETTINGS: BBC AD BANNER (300x250 / 600x500 Retina) -->
-        <div id="panelAdBbc" class="hidden space-y-4 p-3.5 rounded-2xl border border-amber-500/30 bg-slate-950/80">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-              <i data-lucide="sparkles" class="w-4 h-4"></i> แม่แบบแบนเนอร์ 300×250 (BBC Style)
-            </label>
-            <span class="text-[10px] text-slate-400">ส่งออก 600×500 px</span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-adpreset="ads" class="ad-preset-btn p-2 rounded-lg border border-amber-500/50 bg-amber-500/20 text-amber-100 text-[11px] font-bold text-left transition">
-              📢 ขายพื้นที่โฆษณา (/ads/)
-            </button>
-            <button type="button" data-adpreset="human" class="ad-preset-btn p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 text-[11px] font-bold text-left transition">
-              ❤️ หมวดคนและชุมชน
-            </button>
-            <button type="button" data-adpreset="talk" class="ad-preset-btn p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 text-[11px] font-bold text-left transition">
-              💬 หมวดมีเรื่องคุย
-            </button>
-            <button type="button" data-adpreset="follow" class="ad-preset-btn p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 text-[11px] font-bold text-left transition">
-              🔔 ชวนติดตามเพจ/เว็บ
-            </button>
-          </div>
-
-          <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-slate-200">โลโก้หัวแบนเนอร์ (เขาวังเดลี่)</span>
-              <label for="adLogoUpload" class="text-[11px] text-amber-400 hover:underline cursor-pointer font-semibold">
-                + อัปโหลดไฟล์โลโก้
-              </label>
-              <input type="file" id="adLogoUpload" accept="image/*" class="hidden">
-            </div>
-            <div class="flex items-center justify-between text-[11px]">
-              <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
-                <input type="checkbox" id="checkAdLogoWhite" checked class="accent-amber-500 rounded">
-                <span>กลับสีโลโก้เป็นสีขาว (สำหรับพื้นเข้ม)</span>
-              </label>
-              <div class="flex items-center gap-1">
-                <span class="text-slate-400">ขนาด</span>
-                <input id="sliderAdLogoSize" type="range" min="32" max="90" value="54" class="w-16 accent-amber-500 h-1 bg-slate-800 rounded">
-              </div>
+            <div class="grid grid-cols-4 gap-2 pt-1">
+              <button type="button" data-ratio="4:5" class="ratio-btn active-ratio flex flex-col items-center justify-center p-2 rounded-xl border border-rose-600 bg-rose-600/15 text-rose-200 font-semibold text-xs transition">
+                <span class="font-bold text-sm">4:5</span>
+                <span class="text-[10px] text-slate-300">โซเชียล</span>
+              </button>
+              <button type="button" data-ratio="16:9" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
+                <span class="font-bold text-sm">16:9</span>
+                <span class="text-[10px] text-emerald-400">ปกเว็บคลีน</span>
+              </button>
+              <button type="button" data-ratio="3:2" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
+                <span class="font-bold text-sm">3:2</span>
+                <span class="text-[10px] text-amber-300">เนื้อหาข่าว</span>
+              </button>
+              <button type="button" data-ratio="1:1" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
+                <span class="font-bold text-sm">1:1</span>
+                <span class="text-[10px] text-sky-300">จัตุรัสคลีน</span>
+              </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">รูปแบบการจัดวาง</label>
-              <select id="selectAdLayout" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200">
-                <option value="center-solid" selected>1. พื้นสีเข้ม / ภาพเต็มใบ</option>
-                <option value="split-right">2. แบ่งภาพถ่ายด้านขวา (BBC)</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">โทนสีหลัก (Theme Color)</label>
-              <select id="selectAdTheme" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200">
-                <option value="crimson" selected>แดงเลือดหมู BBC (#8b0000)</option>
-                <option value="charcoal">น้ำตาลเข้ม Human Interest</option>
-                <option value="navy">น้ำเงินเข้มสุขุม (#0f1e36)</option>
-                <option value="black">ดำสนิทคลาสสิก (#121212)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between bg-slate-900 p-2 rounded-xl border border-slate-800 text-[11px]">
-            <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
-              <input type="checkbox" id="checkAdUsePhoto" class="accent-amber-500 rounded">
-              <span>แสดงภาพถ่ายที่อัปโหลด</span>
-            </label>
-            <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
-              <input type="checkbox" id="checkAdGrayscale" checked class="accent-amber-500 rounded">
-              <span>ภาพขาวดำ (BBC)</span>
-            </label>
-          </div>
-
-          <div class="space-y-2">
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">ป้ายหมวดหมู่เล็ก (เว้นว่างได้)</label>
-              <input type="text" id="inputAdTag" value="" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-300" placeholder="เช่น คนและชุมชน / มีเรื่องคุย">
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">พาดหัวหลัก (บรรทัดที่ 1 และ 2)</label>
-              <input type="text" id="inputAdHead1" value="พาธุรกิจคุณ" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold mb-1.5" placeholder="พาดหัวบรรทัด 1">
-              <input type="text" id="inputAdHead2" value="เข้าถึงคนเพชรบุรี" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold" placeholder="พาดหัวบรรทัด 2">
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">คำขยายความ (Sub-headline)</label>
-              <input type="text" id="inputAdSub" value="พื้นที่โฆษณาบนสื่อคุณภาพ ที่คนท้องถิ่นไว้วางใจ" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">ข้อความบนปุ่มกด (CTA Button)</label>
-              <input type="text" id="inputAdCta" value="คลิกดูแพ็กเกจโฆษณา" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-semibold">
-            </div>
-          </div>
-        </div>
-
-        <!-- PHOTO TOOLS -->
-        <div id="photoControlsBox" class="space-y-3 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-              <i data-lucide="image" class="w-4 h-4 text-[#b31929]"></i> จัดการรูปถ่าย
-            </label>
-            <span id="rotateVal" class="text-xs font-mono text-slate-400">0°</span>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-              <span>หมุนแก้ภาพเอียง</span>
-              <button id="btnResetRotate" class="text-rose-400 hover:underline">ตรง (0°)</button>
-            </div>
-            <input id="sliderRotate" type="range" min="-45" max="45" step="0.5" value="0" class="w-full accent-rose-600 h-1 bg-slate-800 rounded">
-          </div>
-
-          <div>
-            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-              <span>ซูมภาพ (Zoom)</span>
-              <span id="zoomVal" class="font-mono text-slate-300">100%</span>
-            </div>
-            <input id="sliderZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-full accent-rose-600 h-1 bg-slate-800 rounded">
-          </div>
-        </div>
-
-        <!-- LOGO SETTINGS (จะแสดงเฉพาะเมื่อใช้สัดส่วน 4:5 โซเชียล) -->
-        <div id="logoControlsBox" class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
-          <label class="text-xs text-slate-200 font-semibold flex items-center gap-1.5">
-            <i data-lucide="shield" class="w-4 h-4 text-[#b31929]"></i>
-            <span>แสดงโลโก้เขาวังเดลี่</span>
-          </label>
-          <select id="selectLogoOption" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
-            <option value="show" selected>แสดงซ้ายบน</option>
-            <option value="hide">ซ่อนโลโก้</option>
-          </select>
-        </div>
-
-        <!-- PHOTO CREDIT & ANTI-CROP WATERMARK SUITE -->
-        <div id="creditBoxSection" class="space-y-3 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
-          <div class="flex items-center justify-between">
-            <label class="text-xs text-slate-200 font-semibold flex items-center gap-1.5">
-              <i data-lucide="camera" class="w-3.5 h-3.5 text-rose-400"></i>
-              <span>เครดิตภาพ & ลายน้ำกันครอป</span>
-            </label>
-            <button type="button" id="btnResetCreditOffset" class="text-[10px] text-rose-400 hover:underline">รีเซ็ตตำแหน่ง</button>
-          </div>
-          
-          <input type="text" id="inputCredit" value="KHAOWANGDAILY" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-rose-500" placeholder="ใส่เครดิตภาพ หรือเว้นว่างได้">
-
-          <div class="grid grid-cols-2 gap-3 pt-1">
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">ตำแหน่งวาง (กันครอป)</label>
-              <select id="selectCreditPos" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-200 focus:outline-none">
-                <option value="vertical-right-bottom" selected>แนวตั้ง ชิดขวาล่าง (BBC)</option>
-                <option value="vertical-right-top">แนวตั้ง ชิดขวาบน</option>
-                <option value="anchor-mid-right">แนวตั้ง กลางภาพเยื้องขวา (กันครอป)</option>
-                <option value="anchor-mid-left">แนวตั้ง กลางภาพเยื้องซ้าย (กันครอป)</option>
-                <option value="anchor-center-bottom">แนวนอน กึ่งกลางเหนือพาดหัว (กันครอป)</option>
-                <option value="horizontal-bottom-right">แนวนอน ชิดขวาล่าง</option>
-                <option value="horizontal-bottom-left">แนวนอน ชิดซ้ายล่าง</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">สีตัวหนังสือ & แถบรอง</label>
-              <select id="selectCreditStyle" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-200 focus:outline-none">
-                <option value="white-plain" selected>ตัวหนังสือสีขาว (เงาดำ)</option>
-                <option value="black-plain">ตัวหนังสือสีดำ (เงาขาว)</option>
-                <option value="white-badge">ตัวขาว + แถบดำโปร่งแสง</option>
-                <option value="black-badge">ตัวดำ + แถบขาวโปร่งแสง</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- ความโปร่งแสง & โหมดผสมสี (Blend Mode) -->
-          <div class="grid grid-cols-2 gap-3 pt-1">
-            <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>ความโปร่งแสง</span>
-                <span id="creditOpacityVal" class="font-mono text-slate-300">90%</span>
-              </div>
-              <input id="sliderCreditOpacity" type="range" min="15" max="100" step="5" value="90" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
-            </div>
-
-            <div>
-              <label class="text-[11px] text-slate-400 block mb-1">โหมดซึมกลืนภาพ</label>
-              <select id="selectCreditBlend" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1 text-xs text-slate-200 focus:outline-none">
-                <option value="source-over" selected>ปกติ (Normal)</option>
-                <option value="overlay">กลืนพื้นผิว (Overlay - เนียนลบยาก)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- ขนาด & ปรับขยับละเอียด X/Y -->
-          <div class="pt-1">
-            <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-              <span>ขนาดตัวหนังสือเครดิต</span>
-              <span id="creditSizeVal" class="font-mono text-slate-300">18px</span>
-            </div>
-            <input id="sliderCreditSize" type="range" min="10" max="32" step="1" value="18" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 pt-1">
-            <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>ขยับ ซ้าย-ขวา (X)</span>
-                <span id="creditOffsetXVal" class="font-mono text-slate-300">0</span>
-              </div>
-              <input id="sliderCreditOffsetX" type="range" min="-450" max="450" step="5" value="0" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>ขยับ บน-ล่าง (Y)</span>
-                <span id="creditOffsetYVal" class="font-mono text-slate-300">0</span>
-              </div>
-              <input id="sliderCreditOffsetY" type="range" min="-500" max="500" step="5" value="0" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
-            </div>
-          </div>
-        </div>
-
-        <!-- EXPORT BUTTONS -->
-        <div class="pt-2 space-y-2 pb-6">
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btnDownloadJpg" class="w-full py-3 px-3 bg-gradient-to-r from-[#b31929] via-[#c41e3a] to-rose-600 hover:from-[#c41e3a] hover:to-rose-500 text-white font-bold rounded-xl shadow-xl shadow-rose-950/40 flex items-center justify-center gap-1.5 text-xs sm:text-sm active:scale-[0.98] transition-all cursor-pointer">
-              <i data-lucide="download" class="w-4 h-4 stroke-[2.5]"></i>
-              <span>โหลด JPG (โซเชียล)</span>
-            </button>
-            
-            <button id="btnDownloadWebp" class="w-full py-3 px-3 bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white font-bold rounded-xl shadow-xl shadow-emerald-950/40 flex items-center justify-center gap-1.5 text-xs sm:text-sm active:scale-[0.98] transition-all cursor-pointer">
-              <i data-lucide="globe" class="w-4 h-4 stroke-[2.5]"></i>
-              <span>โหลด WebP (ขึ้นเว็บ)</span>
-            </button>
-          </div>
-          
-          <button id="btnDownloadPng" class="w-full py-2 px-4 bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700/80 font-medium rounded-xl flex items-center justify-center gap-2 text-xs transition cursor-pointer">
-            <i data-lucide="file-image" class="w-3.5 h-3.5 text-slate-400"></i>
-            <span>บันทึกแบบ PNG ไม่บีบอัด (Lossless)</span>
+          <button type="button" onclick="switchTab('text')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <span>ไปที่ขั้นตอน 2: แก้ไขข้อความ</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
         </div>
 
+        <!-- TAB 2: TEXT & TEMPLATE CONTENT -->
+        <div id="tabPanelText" class="tab-panel hidden space-y-4">
+          <!-- 1. SETTINGS: COVER SLIDE -->
+          <div id="panelCover" class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="type" class="w-4 h-4 text-[#b31929]"></i> พาดหัวข่าว (1-4 บรรทัด)
+              </label>
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <button type="button" id="btnClearHeadlines" class="px-2 py-0.5 rounded border border-rose-500/40 bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 flex items-center gap-1 transition" title="ล้างข้อความพาดหัวทั้ง 4 บรรทัด">
+                  <i data-lucide="eraser" class="w-3 h-3"></i> ล้าง
+                </button>
+                <button type="button" id="btnCoverTop" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-800 text-slate-300">บน</button>
+                <button type="button" id="btnCoverBottom" class="px-2 py-0.5 rounded border border-rose-500 bg-rose-500/20 text-rose-200">ล่าง</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-950/70 p-2.5 rounded-xl border border-slate-800 text-xs">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 font-medium">
+                <input type="checkbox" id="checkAccentBar" checked class="accent-[#b31929] w-4 h-4 rounded">
+                <span class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-4 bg-[#b31929] rounded-none inline-block"></span>
+                  แถบสีแดงชิดซ้าย (BBC Accent Bar)
+                </span>
+              </label>
+              <input type="color" id="inputAccentColor" value="#b31929" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" title="เลือกสีแถบข้าง">
+            </div>
+
+            <!-- บรรทัดที่ 1 -->
+            <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-white font-semibold">บรรทัดที่ 1</span>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="inputLine1Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
+                  <span id="line1SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
+                  <input id="sliderLine1Size" type="range" min="30" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
+                </div>
+              </div>
+              <input type="text" id="inputLine1" value="หัวหินน้ำทะเลเบียด" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+            </div>
+
+            <!-- บรรทัดที่ 2 -->
+            <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-white font-semibold">บรรทัดที่ 2</span>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="inputLine2Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
+                  <span id="line2SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
+                  <input id="sliderLine2Size" type="range" min="30" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
+                </div>
+              </div>
+              <input type="text" id="inputLine2" value="แนวยาว 4 กิโลเมตร" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+            </div>
+
+            <!-- บรรทัดที่ 3 -->
+            <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-200 font-semibold">บรรทัดที่ 3</span>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="inputLine3Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
+                  <span id="line3SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
+                  <input id="sliderLine3Size" type="range" min="20" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
+                </div>
+              </div>
+              <input type="text" id="inputLine3" value="ชาวบ้านแห่จับสัตว์น้ำคึกคัก" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+            </div>
+
+            <!-- บรรทัดที่ 4 -->
+            <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-rose-300 font-semibold">บรรทัดที่ 4 (เว้นว่างได้)</span>
+                <div class="flex items-center gap-2">
+                  <input type="color" id="inputLine4Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
+                  <span id="line4SizeVal" class="text-[10px] text-slate-400 font-mono">48px</span>
+                  <input id="sliderLine4Size" type="range" min="20" max="100" value="48" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
+                </div>
+              </div>
+              <input type="text" id="inputLine4" value="" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" placeholder="เว้นว่างได้ถ้ามี 3 บรรทัด">
+            </div>
+
+            <!-- เลือกฟอนต์ & Y-Offset -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">ฟอนต์ตัวหนังสือ</label>
+                <select id="selectFont" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none">
+                  <option value="Prompt" selected>Prompt (โมเดิร์น BBC)</option>
+                  <option value="Bai Jamjuree">Bai Jamjuree (คมชัด)</option>
+                  <option value="Kanit">Kanit (มาตรฐานข่าว)</option>
+                  <option value="Sarabun">Sarabun (สุภาพ ชัดเจน)</option>
+                </select>
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                  <span>เลื่อนขึ้น-ลง (Y-Offset)</span>
+                  <span id="textTopVal" class="font-mono text-slate-300">0px</span>
+                </div>
+                <input id="sliderTextTop" type="range" min="-300" max="300" step="5" value="0" class="w-full accent-rose-600 h-1.5 bg-slate-800 rounded mt-2">
+              </div>
+            </div>
+          </div>
+
+          <!-- แจ้งเตือนเมื่อเลือกสัดส่วนคลีน (16:9, 3:2, 1:1) -->
+          <div id="cleanRatioNotice" class="hidden p-4 rounded-2xl border border-emerald-500/30 bg-emerald-950/30 text-xs text-emerald-200 space-y-1.5">
+            <div class="font-bold flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+              โหมดภาพคลีนไม่มีพาดหัว (สำหรับเว็บไซต์)
+            </div>
+            <p class="text-[11px] text-slate-300">สัดส่วน 16:9 / 3:2 / 1:1 ถูกตั้งค่าให้ไม่มีพาดหัวและโลโก้เพื่อให้เหมาะกับ WordPress หากต้องการใส่พาดหัวให้สลับไปใช้สัดส่วน 4:5</p>
+          </div>
+
+          <!-- 2. SETTINGS: SPLIT SLIDE -->
+          <div id="panelSplit" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-200">การจัดวางข้อความ & รูป</label>
+              <select id="selectSplitOrder" class="bg-slate-900 border border-slate-700 text-xs px-2 py-1 rounded-lg text-slate-200">
+                <option value="text-top">ข้อความบน / รูปภาพล่าง</option>
+                <option value="text-bottom">รูปภาพบน / ข้อความล่าง</option>
+              </select>
+            </div>
+            <textarea id="inputSplitText" rows="6" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
+            <div class="flex items-center justify-between text-xs">
+              <label class="flex items-center gap-1.5 text-slate-300">
+                <input type="checkbox" id="checkSplitArrow" checked class="accent-[#b31929] rounded">
+                <span>แสดงลูกศรขวา ( > )</span>
+              </label>
+              <button type="button" id="btnSplitAddBullet" class="text-[11px] text-rose-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">+ หัวข้อ (•)</button>
+            </div>
+          </div>
+
+          <!-- 3. SETTINGS: CLEAN TEXT SLIDE -->
+          <div id="panelCleanText" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
+            <label class="text-xs font-bold text-slate-200">ข้อความบนพื้นหลังสีขาว 100%</label>
+            <textarea id="inputCleanText" rows="7" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
+          </div>
+
+          <!-- 4. SETTINGS: QUOTE SLIDE -->
+          <div id="panelQuote" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
+            <label class="text-xs font-bold text-slate-200">ข้อความคำพูด (Quote)</label>
+            <textarea id="inputQuoteBody" rows="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
+            <input type="text" id="inputQuoteAuthor" value="ดร.เมลาเนี สโลน" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <input type="text" id="inputQuoteRole" value="มหาวิทยาลัยเคมบริดจ์" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+          </div>
+
+          <!-- 5. SETTINGS: LOCATION & DATE TAG -->
+          <div id="panelLocation" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
+            <label class="text-xs font-bold text-slate-200">สถานที่และวันที่รายงานข่าว</label>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-[#b31929] inline-block shrink-0"></span>
+                <input type="text" id="inputLocName" value="จ.กาลิมันตันใต้, อินโดนีเซีย" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold">
+              </div>
+              <input type="text" id="inputLocDate" value="24 ต.ค. 2026" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+            </div>
+          </div>
+
+          <!-- 6. SETTINGS: BBC AD BANNER (300x250 / 600x500 Retina) -->
+          <div id="panelAdBbc" class="hidden space-y-4 p-3.5 rounded-2xl border border-amber-500/30 bg-slate-950/80">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> แม่แบบแบนเนอร์ 300×250 (BBC Style)
+              </label>
+              <span class="text-[10px] text-slate-400">ส่งออก 600×500 px</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" data-adpreset="ads" class="ad-preset-btn p-2 rounded-lg border border-amber-500/50 bg-amber-500/20 text-amber-100 text-[11px] font-bold text-left transition">
+                📢 ขายพื้นที่โฆษณา (/ads/)
+              </button>
+              <button type="button" data-adpreset="human" class="ad-preset-btn p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 text-[11px] font-bold text-left transition">
+                ❤️ หมวดคนและชุมชน
+              </button>
+              <button type="button" data-adpreset="talk" class="ad-preset-btn p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 text-[11px] font-bold text-left transition">
+                💬 หมวดมีเรื่องคุย
+              </button>
+              <button type="button" data-adpreset="follow" class="ad-preset-btn p-2 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 text-[11px] font-bold text-left transition">
+                🔔 ชวนติดตามเพจ/เว็บ
+              </button>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-slate-200">โลโก้หัวแบนเนอร์ (เขาวังเดลี่)</span>
+                <label for="adLogoUpload" class="text-[11px] text-amber-400 hover:underline cursor-pointer font-semibold">
+                  + อัปโหลดไฟล์โลโก้
+                </label>
+                <input type="file" id="adLogoUpload" accept="image/*" class="hidden">
+              </div>
+              <div class="flex items-center justify-between text-[11px]">
+                <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
+                  <input type="checkbox" id="checkAdLogoWhite" checked class="accent-amber-500 rounded">
+                  <span>กลับสีโลโก้เป็นสีขาว (สำหรับพื้นเข้ม)</span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <span class="text-slate-400">ขนาด</span>
+                  <input id="sliderAdLogoSize" type="range" min="32" max="90" value="54" class="w-16 accent-amber-500 h-1 bg-slate-800 rounded">
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">รูปแบบการจัดวาง</label>
+                <select id="selectAdLayout" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200">
+                  <option value="center-solid" selected>1. พื้นสีเข้ม / ภาพเต็มใบ</option>
+                  <option value="split-right">2. แบ่งภาพถ่ายด้านขวา (BBC)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">โทนสีหลัก (Theme Color)</label>
+                <select id="selectAdTheme" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-200">
+                  <option value="crimson" selected>แดงเลือดหมู BBC (#8b0000)</option>
+                  <option value="charcoal">น้ำตาลเข้ม Human Interest</option>
+                  <option value="navy">น้ำเงินเข้มสุขุม (#0f1e36)</option>
+                  <option value="black">ดำสนิทคลาสสิก (#121212)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-900 p-2 rounded-xl border border-slate-800 text-[11px]">
+              <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
+                <input type="checkbox" id="checkAdUsePhoto" class="accent-amber-500 rounded">
+                <span>แสดงภาพถ่ายที่อัปโหลด</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-slate-300 cursor-pointer">
+                <input type="checkbox" id="checkAdGrayscale" checked class="accent-amber-500 rounded">
+                <span>ภาพขาวดำ (BBC)</span>
+              </label>
+            </div>
+
+            <div class="space-y-2">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">ป้ายหมวดหมู่เล็ก (เว้นว่างได้)</label>
+                <input type="text" id="inputAdTag" value="" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-300" placeholder="เช่น คนและชุมชน / มีเรื่องคุย">
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">พาดหัวหลัก (บรรทัดที่ 1 และ 2)</label>
+                <input type="text" id="inputAdHead1" value="พาธุรกิจคุณ" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold mb-1.5" placeholder="พาดหัวบรรทัด 1">
+                <input type="text" id="inputAdHead2" value="เข้าถึงคนเพชรบุรี" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold" placeholder="พาดหัวบรรทัด 2">
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">คำขยายความ (Sub-headline)</label>
+                <input type="text" id="inputAdSub" value="พื้นที่โฆษณาบนสื่อคุณภาพ ที่คนท้องถิ่นไว้วางใจ" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200">
+              </div>
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">ข้อความบนปุ่มกด (CTA Button)</label>
+                <input type="text" id="inputAdCta" value="คลิกดูแพ็กเกจโฆษณา" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-semibold">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: MEDIA, LOGO & CREDIT -->
+        <div id="tabPanelMedia" class="tab-panel hidden space-y-4">
+          <!-- PHOTO TOOLS -->
+          <div id="photoControlsBox" class="space-y-3 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                <i data-lucide="image" class="w-4 h-4 text-[#b31929]"></i> จัดการรูปถ่าย
+              </label>
+              <span id="rotateVal" class="text-xs font-mono text-slate-400">0°</span>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>หมุนแก้ภาพเอียง</span>
+                <button id="btnResetRotate" class="text-rose-400 hover:underline">ตรง (0°)</button>
+              </div>
+              <input id="sliderRotate" type="range" min="-45" max="45" step="0.5" value="0" class="w-full accent-rose-600 h-1 bg-slate-800 rounded">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>ซูมภาพ (Zoom)</span>
+                <span id="zoomVal" class="font-mono text-slate-300">100%</span>
+              </div>
+              <input id="sliderZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-full accent-rose-600 h-1 bg-slate-800 rounded">
+            </div>
+          </div>
+
+          <!-- LOGO SETTINGS -->
+          <div id="logoControlsBox" class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
+            <label class="text-xs text-slate-200 font-semibold flex items-center gap-1.5">
+              <i data-lucide="shield" class="w-4 h-4 text-[#b31929]"></i>
+              <span>แสดงโลโก้เขาวังเดลี่</span>
+            </label>
+            <select id="selectLogoOption" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
+              <option value="show" selected>แสดงซ้ายบน</option>
+              <option value="hide">ซ่อนโลโก้</option>
+            </select>
+          </div>
+
+          <!-- PHOTO CREDIT & ANTI-CROP WATERMARK SUITE -->
+          <div id="creditBoxSection" class="space-y-3 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+            <div class="flex items-center justify-between">
+              <label class="text-xs text-slate-200 font-semibold flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-rose-400"></i>
+                <span>เครดิตภาพ & ลายน้ำกันครอป</span>
+              </label>
+              <button type="button" id="btnResetCreditOffset" class="text-[10px] text-rose-400 hover:underline">รีเซ็ตตำแหน่ง</button>
+            </div>
+            
+            <input type="text" id="inputCredit" value="KHAOWANGDAILY" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-rose-500" placeholder="ใส่เครดิตภาพ หรือเว้นว่างได้">
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">ตำแหน่งวาง (กันครอป)</label>
+                <select id="selectCreditPos" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-200 focus:outline-none">
+                  <option value="vertical-right-bottom" selected>แนวตั้ง ชิดขวาล่าง (BBC)</option>
+                  <option value="vertical-right-top">แนวตั้ง ชิดขวาบน</option>
+                  <option value="anchor-mid-right">แนวตั้ง กลางภาพเยื้องขวา (กันครอป)</option>
+                  <option value="anchor-mid-left">แนวตั้ง กลางภาพเยื้องซ้าย (กันครอป)</option>
+                  <option value="anchor-center-bottom">แนวนอน กึ่งกลางเหนือพาดหัว (กันครอป)</option>
+                  <option value="horizontal-bottom-right">แนวนอน ชิดขวาล่าง</option>
+                  <option value="horizontal-bottom-left">แนวนอน ชิดซ้ายล่าง</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">สีตัวหนังสือ & แถบรอง</label>
+                <select id="selectCreditStyle" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-200 focus:outline-none">
+                  <option value="white-plain" selected>ตัวหนังสือสีขาว (เงาดำ)</option>
+                  <option value="black-plain">ตัวหนังสือสีดำ (เงาขาว)</option>
+                  <option value="white-badge">ตัวขาว + แถบดำโปร่งแสง</option>
+                  <option value="black-badge">ตัวดำ + แถบขาวโปร่งแสง</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                  <span>ความโปร่งแสง</span>
+                  <span id="creditOpacityVal" class="font-mono text-slate-300">90%</span>
+                </div>
+                <input id="sliderCreditOpacity" type="range" min="15" max="100" step="5" value="90" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
+              </div>
+
+              <div>
+                <label class="text-[11px] text-slate-400 block mb-1">โหมดซึมกลืนภาพ</label>
+                <select id="selectCreditBlend" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1 text-xs text-slate-200 focus:outline-none">
+                  <option value="source-over" selected>ปกติ (Normal)</option>
+                  <option value="overlay">กลืนพื้นผิว (Overlay - เนียนลบยาก)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>ขนาดตัวหนังสือเครดิต</span>
+                <span id="creditSizeVal" class="font-mono text-slate-300">18px</span>
+              </div>
+              <input id="sliderCreditSize" type="range" min="10" max="32" step="1" value="18" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                  <span>ขยับ ซ้าย-ขวา (X)</span>
+                  <span id="creditOffsetXVal" class="font-mono text-slate-300">0</span>
+                </div>
+                <input id="sliderCreditOffsetX" type="range" min="-450" max="450" step="5" value="0" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                  <span>ขยับ บน-ล่าง (Y)</span>
+                  <span id="creditOffsetYVal" class="font-mono text-slate-300">0</span>
+                </div>
+                <input id="sliderCreditOffsetY" type="range" min="-500" max="500" step="5" value="0" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- STICKY FOOTER: EXPORT BUTTONS -->
+      <div class="p-3.5 bg-slate-950/95 border-t border-slate-800 space-y-2 shrink-0">
+        <!-- ปุ่มส่งออกคู่ (Web 16:9 + Social 4:5) -->
+        <button id="btnExportBundle" class="w-full py-2.5 px-3 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs active:scale-[0.98] transition-all cursor-pointer" title="บันทึกทั้งภาพเว็บ 16:9 (WebP) และภาพเพจ 4:5 (JPG) พร้อมกัน">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>ส่งออกครบชุด (เว็บ 16:9 WebP + เพจ 4:5 JPG)</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnDownloadJpg" class="w-full py-2.5 px-3 bg-gradient-to-r from-[#b31929] via-[#c41e3a] to-rose-600 hover:from-[#c41e3a] hover:to-rose-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-1.5 text-xs active:scale-[0.98] transition-all cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            <span>JPG (โซเชียล)</span>
+          </button>
+          
+          <button id="btnDownloadWebp" class="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-1.5 text-xs active:scale-[0.98] transition-all cursor-pointer">
+            <i data-lucide="globe" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            <span>WebP (ขึ้นเว็บ)</span>
+          </button>
+        </div>
+
+        <button id="btnDownloadPng" class="w-full py-1.5 px-4 bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700/80 font-medium rounded-xl flex items-center justify-center gap-2 text-[11px] transition cursor-pointer">
+          <i data-lucide="file-image" class="w-3.5 h-3.5 text-slate-400"></i>
+          <span>บันทึกแบบ PNG ไม่บีบอัด (Lossless)</span>
+        </button>
       </div>
     </aside>
   </main>
@@ -635,6 +687,26 @@
     let startPointerX = 0;
     let startPointerY = 0;
 
+    // Tab Switcher
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tabPanelStyle').classList.toggle('hidden', tabName !== 'style');
+      document.getElementById('tabPanelText').classList.toggle('hidden', tabName !== 'text');
+      document.getElementById('tabPanelMedia').classList.toggle('hidden', tabName !== 'media');
+
+      document.querySelectorAll('.ctrl-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = "ctrl-tab-btn active-tab flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold bg-[#b31929] text-white transition";
+        } else {
+          btn.className = "ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition";
+        }
+      });
+    }
+
+    document.querySelectorAll('.ctrl-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
     // Elements
     const checkAccentBar = document.getElementById('checkAccentBar');
     const inputAccentColor = document.getElementById('inputAccentColor');
@@ -676,6 +748,21 @@
     const sliderCreditOffsetY = document.getElementById('sliderCreditOffsetY');
     const creditOffsetYVal = document.getElementById('creditOffsetYVal');
 
+    // Zoom sync elements
+    const sliderZoom = document.getElementById('sliderZoom');
+    const zoomVal = document.getElementById('zoomVal');
+    const quickSliderZoom = document.getElementById('quickSliderZoom');
+    const quickZoomVal = document.getElementById('quickZoomVal');
+
+    function syncZoomUI(val) {
+      imgScale = parseFloat(val);
+      const pct = Math.round(imgScale * 100) + '%';
+      sliderZoom.value = val;
+      quickSliderZoom.value = val;
+      zoomVal.textContent = pct;
+      quickZoomVal.textContent = pct;
+    }
+
     document.getElementById('inputSplitText').value = "งานวิจัยของมหาวิทยาลัยเคมบริดจ์ในสหราชอาณาจักรพบว่า ผู้หญิงมีแนวโน้มต้องรอนานกว่าผู้ชายอย่างมีนัยสำคัญในการได้รับการวินิจฉัยโรคภูมิคุ้มกันทำลายตนเอง\n\n• ผู้หญิง 43.3% ระบุว่าอาการถูกเข้าใจผิดว่าเกิดจากจิตใจ\n• เทียบกับผู้ชายเพียง 32.7%";
     document.getElementById('inputCleanText').value = "งานวิจัยซึ่งตีพิมพ์ในวารสารทางการแพทย์ เดอะแลนเซ็ต (The Lancet)\nมีผู้เข้าร่วมกว่า 6,600 คน ส่วนใหญ่เป็นผู้หญิงจากสหราชอาณาจักร\n\nข้อจำกัดประการหนึ่งของการศึกษานี้ คือเป็นการศึกษาจากแบบสำรวจออนไลน์ ซึ่งอาศัยการรายงานประสบการณ์การได้รับการวินิจฉัยโดยผู้เข้าร่วมเอง";
     document.getElementById('inputQuoteBody').value = "ตอนนี้เราจำเป็นต้องทำการศึกษา เพื่อพัฒนาการสื่อสารระหว่างแพทย์กับผู้ป่วย และเพื่อให้การสนับสนุนผู้คนในการเยียวยาตนเอง";
@@ -688,14 +775,16 @@
       setTimeout(() => {
         t.classList.remove('opacity-100');
         t.classList.add('opacity-0', 'pointer-events-none');
-      }, 2500);
+      }, 2800);
     }
 
     function updateControlPanels() {
       const isSocialCover = (currentTpl === 'cover' && currentRatio === '4:5');
+      const isCleanCover = (currentTpl === 'cover' && currentRatio !== '4:5');
       const isAdBbc = (currentTpl === 'ad-bbc');
 
       document.getElementById('panelCover').classList.toggle('hidden', !isSocialCover);
+      document.getElementById('cleanRatioNotice').classList.toggle('hidden', !isCleanCover);
       document.getElementById('logoControlsBox').classList.toggle('hidden', isAdBbc || currentRatio !== '4:5');
 
       document.getElementById('panelSplit').classList.toggle('hidden', currentTpl !== 'split');
@@ -736,6 +825,24 @@
       }
     }
 
+    function applyRatioDimensions(ratio) {
+      currentRatio = ratio;
+      if (currentRatio === "4:5") { canvasWidth = 1080; canvasHeight = 1350; }
+      else if (currentRatio === "16:9") { canvasWidth = 1200; canvasHeight = 675; }
+      else if (currentRatio === "3:2") { canvasWidth = 640; canvasHeight = 427; }
+      else { canvasWidth = 600; canvasHeight = 600; }
+
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
+      canvasDimensionBadge.textContent = `${canvasWidth} × ${canvasHeight} px (${currentRatio})`;
+
+      document.querySelectorAll('.ratio-btn').forEach(b => {
+        b.className = b.dataset.ratio === ratio
+          ? "ratio-btn active-ratio flex flex-col items-center justify-center p-2 rounded-xl border border-rose-600 bg-rose-600/15 text-rose-200 font-semibold text-xs transition"
+          : "ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition";
+      });
+    }
+
     function switchTemplate(tpl) {
       currentTpl = tpl;
 
@@ -746,24 +853,18 @@
         canvas.height = canvasHeight;
         canvasDimensionBadge.textContent = "600 × 500 px (แสดงผล 300×250)";
       } else {
-        if (currentRatio === "4:5") { canvasWidth = 1080; canvasHeight = 1350; }
-        else if (currentRatio === "16:9") { canvasWidth = 1200; canvasHeight = 675; }
-        else if (currentRatio === "3:2") { canvasWidth = 640; canvasHeight = 427; }
-        else { canvasWidth = 600; canvasHeight = 600; }
-        canvas.width = canvasWidth;
-        canvas.height = canvasHeight;
-        canvasDimensionBadge.textContent = `${canvasWidth} × ${canvasHeight} px (${currentRatio})`;
+        applyRatioDimensions(currentRatio);
       }
       
       document.querySelectorAll('.tpl-btn').forEach(btn => {
         if (btn.dataset.tpl === tpl) {
           btn.className = tpl === 'ad-bbc'
-            ? "tpl-btn active-tpl p-2 rounded-xl border border-amber-500 bg-amber-500/25 text-amber-100 font-semibold text-xs text-left transition"
-            : "tpl-btn active-tpl p-2 rounded-xl border border-rose-600 bg-rose-600/20 text-rose-200 font-semibold text-xs text-left transition";
+            ? "tpl-btn active-tpl p-2.5 rounded-xl border border-amber-500 bg-amber-500/25 text-amber-100 font-semibold text-xs text-left transition"
+            : "tpl-btn active-tpl p-2.5 rounded-xl border border-rose-600 bg-rose-600/20 text-rose-200 font-semibold text-xs text-left transition";
         } else {
           btn.className = btn.dataset.tpl === 'ad-bbc'
-            ? "tpl-btn p-2 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 font-semibold text-xs text-left transition"
-            : "tpl-btn p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition";
+            ? "tpl-btn p-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 font-semibold text-xs text-left transition"
+            : "tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition";
         }
       });
 
@@ -778,47 +879,22 @@
     document.getElementById('topQuickCover').addEventListener('click', () => switchTemplate('cover'));
     document.getElementById('topQuickAd').addEventListener('click', () => switchTemplate('ad-bbc'));
 
+    // Clear all 4 headline lines
+    document.getElementById('btnClearHeadlines').addEventListener('click', () => {
+      inputLine1.value = '';
+      inputLine2.value = '';
+      inputLine3.value = '';
+      inputLine4.value = '';
+      render();
+      inputLine1.focus();
+      showToast("ล้างข้อความพาดหัวทั้ง 4 บรรทัดแล้ว");
+    });
+
     const adPresets = {
-      ads: {
-        theme: 'crimson',
-        layout: 'center-solid',
-        tag: '',
-        h1: 'พาธุรกิจคุณ',
-        h2: 'เข้าถึงคนเพชรบุรี',
-        sub: 'พื้นที่โฆษณาบนสื่อคุณภาพ ที่คนท้องถิ่นไว้วางใจ',
-        cta: 'คลิกดูแพ็กเกจโฆษณา',
-        usePhoto: false
-      },
-      human: {
-        theme: 'charcoal',
-        layout: 'split-right',
-        tag: 'คนและชุมชน',
-        h1: 'อณูเล็กๆ ใต้เครื่องแบบ',
-        h2: 'และความหมายของชีวิต',
-        sub: 'บทสนทนาสุดกลมกล่อม จากพื้นที่จริงในเพชรบุรี',
-        cta: 'เปิดอ่านเรื่องราว',
-        usePhoto: true
-      },
-      talk: {
-        theme: 'navy',
-        layout: 'center-solid',
-        tag: 'มีเรื่องคุย',
-        h1: 'มองเพชรบุรี',
-        h2: 'ให้ลึกกว่าที่เห็น',
-        sub: 'บทวิเคราะห์และมุมมองรอบด้าน จากเรื่องใกล้ตัวในบ้านเรา',
-        cta: 'อ่านคอลัมน์นี้',
-        usePhoto: false
-      },
-      follow: {
-        theme: 'crimson',
-        layout: 'center-solid',
-        tag: 'สื่อสร้างสรรค์เมืองเพชร',
-        h1: 'ข่าวเพชรบุรี',
-        h2: 'ที่คัดกรองแล้วเพื่อคุณ',
-        sub: 'รอบด้าน ถูกต้อง สร้างสรรค์ ปราศจากพาดหัวเรียกยอดคลิก',
-        cta: 'ติดตาม เขาวังเดลี่',
-        usePhoto: false
-      }
+      ads: { theme: 'crimson', layout: 'center-solid', tag: '', h1: 'พาธุรกิจคุณ', h2: 'เข้าถึงคนเพชรบุรี', sub: 'พื้นที่โฆษณาบนสื่อคุณภาพ ที่คนท้องถิ่นไว้วางใจ', cta: 'คลิกดูแพ็กเกจโฆษณา', usePhoto: false },
+      human: { theme: 'charcoal', layout: 'split-right', tag: 'คนและชุมชน', h1: 'อณูเล็กๆ ใต้เครื่องแบบ', h2: 'และความหมายของชีวิต', sub: 'บทสนทนาสุดกลมกล่อม จากพื้นที่จริงในเพชรบุรี', cta: 'เปิดอ่านเรื่องราว', usePhoto: true },
+      talk: { theme: 'navy', layout: 'center-solid', tag: 'มีเรื่องคุย', h1: 'มองเพชรบุรี', h2: 'ให้ลึกกว่าที่เห็น', sub: 'บทวิเคราะห์และมุมมองรอบด้าน จากเรื่องใกล้ตัวในบ้านเรา', cta: 'อ่านคอลัมน์นี้', usePhoto: false },
+      follow: { theme: 'crimson', layout: 'center-solid', tag: 'สื่อสร้างสรรค์เมืองเพชร', h1: 'ข่าวเพชรบุรี', h2: 'ที่คัดกรองแล้วเพื่อคุณ', sub: 'รอบด้าน ถูกต้อง สร้างสรรค์ ปราศจากพาดหัวเรียกยอดคลิก', cta: 'ติดตาม เขาวังเดลี่', usePhoto: false }
     };
 
     document.querySelectorAll('.ad-preset-btn').forEach(btn => {
@@ -876,23 +952,7 @@
 
     document.querySelectorAll('.ratio-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        currentRatio = btn.dataset.ratio;
-        
-        if (currentRatio === "4:5") { canvasWidth = 1080; canvasHeight = 1350; }
-        else if (currentRatio === "16:9") { canvasWidth = 1200; canvasHeight = 675; }
-        else if (currentRatio === "3:2") { canvasWidth = 640; canvasHeight = 427; }
-        else { canvasWidth = 600; canvasHeight = 600; }
-        
-        canvas.width = canvasWidth;
-        canvas.height = canvasHeight;
-        canvasDimensionBadge.textContent = `${canvasWidth} × ${canvasHeight} px (${currentRatio})`;
-
-        document.querySelectorAll('.ratio-btn').forEach(b => {
-          b.className = b === btn 
-            ? "ratio-btn active-ratio flex flex-col items-center justify-center p-2 rounded-xl border border-rose-600 bg-rose-600/15 text-rose-200 font-semibold text-xs transition"
-            : "ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition";
-        });
-
+        applyRatioDimensions(btn.dataset.ratio);
         updateControlPanels();
         render();
       });
@@ -928,8 +988,7 @@
     }
 
     function renderAdBbcTemplate() {
-      const W = 600;
-      const H = 500;
+      const W = 600, H = 500;
       const layout = document.getElementById('selectAdLayout').value;
       const theme = document.getElementById('selectAdTheme').value;
       const usePhoto = document.getElementById('checkAdUsePhoto').checked;
@@ -1010,9 +1069,7 @@
         const drawX = isSplitRight ? alignX : (W - drawW) / 2;
 
         ctx.save();
-        if (invertWhite) {
-          ctx.filter = 'brightness(0) invert(1)';
-        }
+        if (invertWhite) ctx.filter = 'brightness(0) invert(1)';
         ctx.drawImage(adLogoImg, drawX, topCursorY, drawW, drawH);
         ctx.restore();
         topCursorY += drawH + 14;
@@ -1050,14 +1107,8 @@
       ctx.textBaseline = 'top';
 
       let textY = Math.max(topCursorY + 8, tag ? 152 : 138);
-      if (h1) {
-        ctx.fillText(h1, alignX, textY);
-        textY += headSize * 1.18;
-      }
-      if (h2) {
-        ctx.fillText(h2, alignX, textY);
-        textY += headSize * 1.18;
-      }
+      if (h1) { ctx.fillText(h1, alignX, textY); textY += headSize * 1.18; }
+      if (h2) { ctx.fillText(h2, alignX, textY); textY += headSize * 1.18; }
       ctx.restore();
 
       const sub = document.getElementById('inputAdSub').value.trim();
@@ -1067,19 +1118,15 @@
         ctx.fillStyle = pal.accent;
         ctx.textBaseline = 'top';
         const maxSubW = isSplitRight ? (W * 0.48) : (W - 64);
-        
         const words = sub.split(' ');
-        let line = '';
-        let subY = textY + 10;
+        let line = '', subY = textY + 10;
         for (let i = 0; i < words.length; i++) {
           const test = line ? line + ' ' + words[i] : words[i];
           if (ctx.measureText(test).width > maxSubW && line) {
             ctx.fillText(line, alignX, subY);
             subY += 28;
             line = words[i];
-          } else {
-            line = test;
-          }
+          } else line = test;
         }
         if (line) ctx.fillText(line, alignX, subY);
         ctx.restore();
@@ -1088,8 +1135,7 @@
       const cta = document.getElementById('inputAdCta').value.trim();
       if (cta) {
         ctx.save();
-        const btnH = 56;
-        const btnW = isSplitRight ? 280 : 480;
+        const btnH = 56, btnW = isSplitRight ? 280 : 480;
         const btnX = isSplitRight ? alignX : (W - btnW) / 2;
         const btnY = H - btnH - 28;
 
@@ -1102,14 +1148,12 @@
         ctx.shadowBlur = 0;
 
         ctx.font = "700 22px 'Prompt', sans-serif";
-        const label = "▶  " + cta;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = '#ffffff';
-        ctx.fillText(label, btnX + btnW / 2, btnY + btnH / 2 + 1);
+        ctx.fillText("▶  " + cta, btnX + btnW / 2, btnY + btnH / 2 + 1);
         ctx.restore();
       }
-
       ctx.textAlign = 'left';
     }
 
@@ -1124,16 +1168,11 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-        const l1 = inputLine1.value.trim();
-        const l2 = inputLine2.value.trim();
-        const l3 = inputLine3.value.trim();
-        const l4 = inputLine4.value.trim();
-
         const rawLines = [
-          { text: l1, size: parseInt(sliderLine1Size.value, 10), color: inputLine1Color.value },
-          { text: l2, size: parseInt(sliderLine2Size.value, 10), color: inputLine2Color.value },
-          { text: l3, size: parseInt(sliderLine3Size.value, 10), color: inputLine3Color.value },
-          { text: l4, size: parseInt(sliderLine4Size.value, 10), color: inputLine4Color.value }
+          { text: inputLine1.value.trim(), size: parseInt(sliderLine1Size.value, 10), color: inputLine1Color.value },
+          { text: inputLine2.value.trim(), size: parseInt(sliderLine2Size.value, 10), color: inputLine2Color.value },
+          { text: inputLine3.value.trim(), size: parseInt(sliderLine3Size.value, 10), color: inputLine3Color.value },
+          { text: inputLine4.value.trim(), size: parseInt(sliderLine4Size.value, 10), color: inputLine4Color.value }
         ];
 
         const lines = rawLines.filter(item => item.text.length > 0);
@@ -1141,12 +1180,10 @@
         if (lines.length > 0) {
           const yOffset = parseInt(sliderTextTop.value, 10);
           const font = selectFont.value;
-
           let totalH = 0;
           lines.forEach(l => { totalH += (l.size * 1.34); });
 
           let startY = coverPos === 'top' ? (220 + yOffset) : (canvasHeight - 160 - totalH + yOffset);
-
           const showBar = checkAccentBar.checked;
           const barWidth = 28;
           const textX = showBar ? (64 + barWidth + 24) : 64;
@@ -1163,13 +1200,11 @@
 
           let curY = startY;
           lines.forEach(l => {
-            const lineY = curY + (l.size * 0.85);
             ctx.font = `700 ${l.size}px '${font}', sans-serif`;
             ctx.fillStyle = l.color;
-            ctx.fillText(l.text, textX, lineY);
+            ctx.fillText(l.text, textX, curY + (l.size * 0.85));
             curY += (l.size * 1.34);
           });
-
           ctx.shadowBlur = 0;
         }
       }
@@ -1178,9 +1213,7 @@
     function renderSplitTemplate() {
       const isTopText = document.getElementById('selectSplitOrder').value === 'text-top';
       const splitH = canvasHeight * 0.52;
-      const textH = splitH;
-      const photoH = canvasHeight - splitH;
-
+      const textH = splitH, photoH = canvasHeight - splitH;
       const textY = isTopText ? 0 : photoH;
       const photoY = isTopText ? textH : 0;
 
@@ -1193,35 +1226,23 @@
 
       ctx.fillStyle = "#000000";
       ctx.fillRect(0, textY, canvasWidth, textH);
-
       ctx.fillStyle = "#1e293b";
       ctx.fillRect(0, isTopText ? textH - 2 : photoH, canvasWidth, 2);
 
       const raw = document.getElementById('inputSplitText').value;
-      const fontSize = 38;
-      const lineHeight = fontSize * 1.5;
-      const startTextY = (isTopText ? 180 : photoH + 60);
-
-      ctx.font = `500 ${fontSize}px 'Prompt', sans-serif`;
+      ctx.font = `500 38px 'Prompt', sans-serif`;
       ctx.fillStyle = "#ffffff";
-      wrapText(raw, 64, startTextY, canvasWidth - 148, lineHeight);
+      wrapText(raw, 64, isTopText ? 180 : photoH + 60, canvasWidth - 148, 38 * 1.5);
 
-      if (document.getElementById('checkSplitArrow').checked) {
-        drawNextArrow(isTopText ? textH : photoH);
-      }
+      if (document.getElementById('checkSplitArrow').checked) drawNextArrow(isTopText ? textH : photoH);
     }
 
     function renderCleanTextTemplate() {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-      const raw = document.getElementById('inputCleanText').value;
-      const fontSize = 44;
-      const lineHeight = fontSize * 1.6;
-
-      ctx.font = `600 ${fontSize}px 'Prompt', sans-serif`;
+      ctx.font = `600 44px 'Prompt', sans-serif`;
       ctx.fillStyle = "#111827";
-      wrapText(raw, 72, 260, canvasWidth - 144, lineHeight);
+      wrapText(document.getElementById('inputCleanText').value, 72, 260, canvasWidth - 144, 44 * 1.6);
     }
 
     function renderQuoteTemplate() {
@@ -1236,34 +1257,19 @@
       ctx.textAlign = "center";
       ctx.fillText("“", canvasWidth / 2, 250);
 
-      const quoteText = document.getElementById('inputQuoteBody').value;
-      const fontSize = 42;
-      const lineHeight = fontSize * 1.6;
-
-      ctx.font = `600 ${fontSize}px 'Prompt', sans-serif`;
+      ctx.font = `600 42px 'Prompt', sans-serif`;
       ctx.fillStyle = "#ffffff";
-      wrapTextCentered(quoteText, canvasWidth / 2, 330, canvasWidth - 160, lineHeight);
+      wrapTextCentered(document.getElementById('inputQuoteBody').value, canvasWidth / 2, 330, canvasWidth - 160, 42 * 1.6);
 
       const author = document.getElementById('inputQuoteAuthor').value.trim();
       const role = document.getElementById('inputQuoteRole').value.trim();
-
-      if (author) {
-        ctx.font = "700 28px 'Prompt', sans-serif";
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(author, canvasWidth / 2, canvasHeight - 210);
-      }
-
-      if (role) {
-        ctx.font = "400 23px 'Prompt', sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,0.7)";
-        ctx.fillText(role, canvasWidth / 2, canvasHeight - 165);
-      }
+      if (author) { ctx.font = "700 28px 'Prompt', sans-serif"; ctx.fillStyle = "#ffffff"; ctx.fillText(author, canvasWidth / 2, canvasHeight - 210); }
+      if (role) { ctx.font = "400 23px 'Prompt', sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.7)"; ctx.fillText(role, canvasWidth / 2, canvasHeight - 165); }
       ctx.textAlign = "left";
     }
 
     function renderLocationTemplate() {
       drawPhoto(0, 0, canvasWidth, canvasHeight);
-
       const grad = ctx.createLinearGradient(0, canvasHeight, 0, canvasHeight - 420);
       grad.addColorStop(0, "rgba(0,0,0,0.92)");
       grad.addColorStop(0.65, "rgba(0,0,0,0.45)");
@@ -1271,22 +1277,17 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, canvasHeight - 420, canvasWidth, 420);
 
-      const locName = document.getElementById('inputLocName').value.trim();
-      const locDate = document.getElementById('inputLocDate').value.trim();
       const startY = canvasHeight - 150;
-
       ctx.fillStyle = "#b31929";
       ctx.fillRect(64, startY - 32, 28, 28);
-
       ctx.font = "700 48px 'Prompt', sans-serif";
       ctx.fillStyle = "#ffffff";
       ctx.shadowColor = "rgba(0,0,0,0.9)";
       ctx.shadowBlur = 10;
-      ctx.fillText(locName, 108, startY - 6);
-
+      ctx.fillText(document.getElementById('inputLocName').value.trim(), 108, startY - 6);
       ctx.font = "600 28px 'Prompt', sans-serif";
       ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.fillText(locDate, 108, startY + 44);
+      ctx.fillText(document.getElementById('inputLocDate').value.trim(), 108, startY + 44);
       ctx.shadowBlur = 0;
     }
 
@@ -1296,24 +1297,15 @@
         ctx.fillRect(x, y, w, h);
         return;
       }
-
       ctx.save();
-      const centerX = x + w / 2 + imgOffsetX;
-      const centerY = y + h / 2 + imgOffsetY;
-      ctx.translate(centerX, centerY);
+      ctx.translate(x + w / 2 + imgOffsetX, y + h / 2 + imgOffsetY);
       ctx.rotate((imgRotation * Math.PI) / 180);
 
       const imgRatio = newsImage.width / newsImage.height;
       const targetRatio = w / h;
       let baseW, baseH;
-
-      if (imgRatio > targetRatio) {
-        baseH = h;
-        baseW = baseH * imgRatio;
-      } else {
-        baseW = w;
-        baseH = baseW / imgRatio;
-      }
+      if (imgRatio > targetRatio) { baseH = h; baseW = baseH * imgRatio; }
+      else { baseW = w; baseH = baseW / imgRatio; }
 
       const rad = Math.abs((imgRotation * Math.PI) / 180);
       const rotateComp = 1 + (Math.sin(rad * 2) * 0.28);
@@ -1325,54 +1317,34 @@
     }
 
     function wrapText(text, x, y, maxWidth, lineHeight) {
-      const paragraphs = text.split('\n');
       let curY = y;
-
-      paragraphs.forEach(p => {
+      text.split('\n').forEach(p => {
         if (!p.trim()) { curY += lineHeight * 0.6; return; }
-        const words = p.split(' ');
         let line = '';
-        for (let i = 0; i < words.length; i++) {
-          const test = line ? line + ' ' + words[i] : words[i];
+        p.split(' ').forEach(word => {
+          const test = line ? line + ' ' + word : word;
           if (ctx.measureText(test).width > maxWidth && line) {
-            ctx.fillText(line, x, curY);
-            curY += lineHeight;
-            line = words[i];
-          } else {
-            line = test;
-          }
-        }
-        if (line) {
-          ctx.fillText(line, x, curY);
-          curY += lineHeight;
-        }
+            ctx.fillText(line, x, curY); curY += lineHeight; line = word;
+          } else line = test;
+        });
+        if (line) { ctx.fillText(line, x, curY); curY += lineHeight; }
         curY += 8;
       });
     }
 
     function wrapTextCentered(text, x, y, maxWidth, lineHeight) {
-      const paragraphs = text.split('\n');
       let curY = y;
       ctx.textAlign = "center";
-
-      paragraphs.forEach(p => {
+      text.split('\n').forEach(p => {
         if (!p.trim()) { curY += lineHeight * 0.6; return; }
-        const words = p.split(' ');
         let line = '';
-        for (let i = 0; i < words.length; i++) {
-          const test = line ? line + ' ' + words[i] : words[i];
+        p.split(' ').forEach(word => {
+          const test = line ? line + ' ' + word : word;
           if (ctx.measureText(test).width > maxWidth && line) {
-            ctx.fillText(line, x, curY);
-            curY += lineHeight;
-            line = words[i];
-          } else {
-            line = test;
-          }
-        }
-        if (line) {
-          ctx.fillText(line, x, curY);
-          curY += lineHeight;
-        }
+            ctx.fillText(line, x, curY); curY += lineHeight; line = word;
+          } else line = test;
+        });
+        if (line) { ctx.fillText(line, x, curY); curY += lineHeight; }
         curY += 10;
       });
     }
@@ -1381,47 +1353,26 @@
       const arrowX = canvasWidth - 44;
       ctx.save();
       ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-      ctx.beginPath();
-      ctx.arc(arrowX, y, 26, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 4.5;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(arrowX - 5, y - 9);
-      ctx.lineTo(arrowX + 4, y);
-      ctx.lineTo(arrowX - 5, y + 9);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(arrowX, y, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(arrowX - 5, y - 9); ctx.lineTo(arrowX + 4, y); ctx.lineTo(arrowX - 5, y + 9); ctx.stroke();
       ctx.restore();
     }
 
     function drawKhaowangLogo(isWhiteBg) {
-      const size = 110;
-      const x = 64;
-      const y = 56;
-      const centerX = x + size / 2;
-      const centerY = y + size / 2;
-
+      const size = 110, x = 64, y = 56, centerX = x + size / 2, centerY = y + size / 2;
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(centerX, centerY, size / 2, 0, Math.PI * 2);
-      ctx.fillStyle = "#b31929";
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(centerX, centerY, size / 2, 0, Math.PI * 2);
+      ctx.fillStyle = "#b31929"; ctx.fill();
       ctx.strokeStyle = isWhiteBg ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.25)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = "#ffffff";
+      ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff";
       ctx.font = "800 30px 'Kanit', sans-serif";
       ctx.fillText("เขาวัง", centerX, centerY - 14);
       ctx.fillText("เดลี่", centerX, centerY + 18);
       ctx.restore();
     }
 
-    // ฟังก์ชันวาดเครดิตและลายน้ำกันครอป
     function drawCredit() {
       const credit = inputCredit.value.trim();
       if (!credit) return;
@@ -1441,116 +1392,73 @@
       ctx.globalAlpha = opacity;
       ctx.globalCompositeOperation = blendMode;
 
-      let isBlack = style === 'black-plain' || style === 'black-badge';
-      let hasBadge = style === 'white-badge' || style === 'black-badge';
-
-      let textColor = isBlack ? '#111827' : '#ffffff';
-      let shadowColor = isBlack ? 'rgba(255, 255, 255, 0.75)' : 'rgba(0, 0, 0, 0.9)';
-      let badgeBg = isBlack ? 'rgba(255, 255, 255, 0.85)' : 'rgba(10, 15, 25, 0.80)';
+      const isBlack = style === 'black-plain' || style === 'black-badge';
+      const hasBadge = style === 'white-badge' || style === 'black-badge';
+      const textColor = isBlack ? '#111827' : '#ffffff';
+      const shadowColor = isBlack ? 'rgba(255, 255, 255, 0.75)' : 'rgba(0, 0, 0, 0.9)';
+      const badgeBg = isBlack ? 'rgba(255, 255, 255, 0.85)' : 'rgba(10, 15, 25, 0.80)';
 
       ctx.font = `600 ${creditFontSize}px 'Prompt', sans-serif`;
       const textWidth = ctx.measureText(credit.toUpperCase()).width;
 
-      const isVertical = (
-        pos === 'vertical-right-bottom' ||
-        pos === 'vertical-right-top' ||
-        pos === 'anchor-mid-right' ||
-        pos === 'anchor-mid-left'
-      );
+      const isVertical = ['vertical-right-bottom', 'vertical-right-top', 'anchor-mid-right', 'anchor-mid-left'].includes(pos);
 
       if (isVertical) {
-        let posX = 0;
-        let posY = 0;
+        let posX = 0, posY = 0;
+        if (pos === 'vertical-right-bottom') { posX = canvasWidth - (currentRatio === "4:5" ? 40 : (isCompact ? 16 : 28)); posY = canvasHeight * 0.70; }
+        else if (pos === 'vertical-right-top') { posX = canvasWidth - (currentRatio === "4:5" ? 40 : (isCompact ? 16 : 28)); posY = canvasHeight * 0.28; }
+        else if (pos === 'anchor-mid-right') { posX = canvasWidth * 0.76; posY = canvasHeight * 0.46; }
+        else { posX = canvasWidth * 0.24; posY = canvasHeight * 0.46; }
 
-        if (pos === 'vertical-right-bottom') {
-          posX = canvasWidth - (currentRatio === "4:5" ? 40 : (isCompact ? 16 : 28));
-          posY = canvasHeight * 0.70;
-        } else if (pos === 'vertical-right-top') {
-          posX = canvasWidth - (currentRatio === "4:5" ? 40 : (isCompact ? 16 : 28));
-          posY = canvasHeight * 0.28;
-        } else if (pos === 'anchor-mid-right') {
-          posX = canvasWidth * 0.76;
-          posY = canvasHeight * 0.46;
-        } else if (pos === 'anchor-mid-left') {
-          posX = canvasWidth * 0.24;
-          posY = canvasHeight * 0.46;
-        }
-
-        posX += offsetX;
-        posY += offsetY;
-
-        ctx.translate(posX, posY);
+        ctx.translate(posX + offsetX, posY + offsetY);
         ctx.rotate(-Math.PI / 2);
 
         if (hasBadge) {
-          const padX = isCompact ? 8 : 14;
-          const padY = isCompact ? 3 : 6;
+          const padX = isCompact ? 8 : 14, padY = isCompact ? 3 : 6;
           ctx.fillStyle = badgeBg;
-          ctx.beginPath();
-          ctx.roundRect(-textWidth / 2 - padX, -creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6);
-          ctx.fill();
+          ctx.beginPath(); ctx.roundRect(-textWidth / 2 - padX, -creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6); ctx.fill();
         }
-
-        ctx.textAlign = "center";
-        ctx.fillStyle = textColor;
+        ctx.textAlign = "center"; ctx.fillStyle = textColor;
         ctx.shadowColor = (hasBadge || blendMode === 'overlay') ? 'transparent' : shadowColor;
         ctx.shadowBlur = (hasBadge || blendMode === 'overlay') ? 0 : 8;
         ctx.letterSpacing = "2px";
         ctx.fillText(credit.toUpperCase(), 0, 0);
-
       } else {
         let bottomY = canvasHeight - (currentRatio === "4:5" ? 44 : (isCompact ? 14 : 26));
         let posX = 0;
-
         if (pos === 'anchor-center-bottom') {
           posX = (canvasWidth / 2) + offsetX;
           bottomY = (currentRatio === "4:5" ? canvasHeight * 0.68 : canvasHeight * 0.85) + offsetY;
           ctx.textAlign = "center";
-
           if (hasBadge) {
-            const padX = isCompact ? 8 : 14;
-            const padY = isCompact ? 3 : 6;
+            const padX = isCompact ? 8 : 14, padY = isCompact ? 3 : 6;
             ctx.fillStyle = badgeBg;
-            ctx.beginPath();
-            ctx.roundRect(posX - textWidth / 2 - padX, bottomY - creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6);
-            ctx.fill();
+            ctx.beginPath(); ctx.roundRect(posX - textWidth / 2 - padX, bottomY - creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6); ctx.fill();
           }
         } else if (pos === 'horizontal-bottom-right') {
-          const marginX = currentRatio === "4:5" ? 64 : (isCompact ? 16 : 36);
-          posX = canvasWidth - marginX + offsetX;
+          posX = canvasWidth - (currentRatio === "4:5" ? 64 : (isCompact ? 16 : 36)) + offsetX;
           bottomY += offsetY;
           ctx.textAlign = "right";
-
           if (hasBadge) {
-            const padX = isCompact ? 8 : 14;
-            const padY = isCompact ? 3 : 6;
+            const padX = isCompact ? 8 : 14, padY = isCompact ? 3 : 6;
             ctx.fillStyle = badgeBg;
-            ctx.beginPath();
-            ctx.roundRect(posX - textWidth - padX, bottomY - creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6);
-            ctx.fill();
+            ctx.beginPath(); ctx.roundRect(posX - textWidth - padX, bottomY - creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6); ctx.fill();
           }
         } else {
-          const marginX = currentRatio === "4:5" ? 64 : (isCompact ? 16 : 36);
-          posX = marginX + offsetX;
+          posX = (currentRatio === "4:5" ? 64 : (isCompact ? 16 : 36)) + offsetX;
           bottomY += offsetY;
           ctx.textAlign = "left";
-
           if (hasBadge) {
-            const padX = isCompact ? 8 : 14;
-            const padY = isCompact ? 3 : 6;
+            const padX = isCompact ? 8 : 14, padY = isCompact ? 3 : 6;
             ctx.fillStyle = badgeBg;
-            ctx.beginPath();
-            ctx.roundRect(posX - padX, bottomY - creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6);
-            ctx.fill();
+            ctx.beginPath(); ctx.roundRect(posX - padX, bottomY - creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6); ctx.fill();
           }
         }
-
         ctx.fillStyle = textColor;
         ctx.shadowColor = (hasBadge || blendMode === 'overlay') ? 'transparent' : shadowColor;
         ctx.shadowBlur = (hasBadge || blendMode === 'overlay') ? 0 : 8;
         ctx.fillText(credit, posX, bottomY);
       }
-
       ctx.restore();
     }
 
@@ -1563,17 +1471,11 @@
           newsImage = img;
           isNewsImageLoaded = true;
           isUserUploadedPhoto = true;
-          imgScale = 1.0;
-          imgOffsetX = 0;
-          imgOffsetY = 0;
-          imgRotation = 0;
+          imgOffsetX = 0; imgOffsetY = 0; imgRotation = 0;
+          syncZoomUI(1.0);
           document.getElementById('sliderRotate').value = "0";
           document.getElementById('rotateVal').textContent = "0°";
-          document.getElementById('sliderZoom').value = "1";
-          document.getElementById('zoomVal').textContent = "100%";
-          if (currentTpl === 'ad-bbc') {
-            document.getElementById('checkAdUsePhoto').checked = true;
-          }
+          if (currentTpl === 'ad-bbc') document.getElementById('checkAdUsePhoto').checked = true;
           render();
           showToast("อัปโหลดรูปภาพสำเร็จ!");
         };
@@ -1607,48 +1509,38 @@
 
     function getCoords(e) {
       const rect = canvas.getBoundingClientRect();
-      const sx = canvasWidth / rect.width;
-      const sy = canvasHeight / rect.height;
       const cx = e.touches ? e.touches[0].clientX : e.clientX;
       const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: (cx - rect.left) * sx, y: (cy - rect.top) * sy };
+      return { x: (cx - rect.left) * (canvasWidth / rect.width), y: (cy - rect.top) * (canvasHeight / rect.height) };
     }
 
     canvas.addEventListener('mousedown', (e) => {
       isDragging = true;
       const c = getCoords(e);
-      startPointerX = c.x - imgOffsetX;
-      startPointerY = c.y - imgOffsetY;
+      startPointerX = c.x - imgOffsetX; startPointerY = c.y - imgOffsetY;
     });
-
     window.addEventListener('mousemove', (e) => {
       if (!isDragging) return;
       const c = getCoords(e);
-      imgOffsetX = c.x - startPointerX;
-      imgOffsetY = c.y - startPointerY;
+      imgOffsetX = c.x - startPointerX; imgOffsetY = c.y - startPointerY;
       render();
     });
-
     window.addEventListener('mouseup', () => { isDragging = false; });
 
     canvas.addEventListener('touchstart', (e) => {
       if (e.touches.length === 1) {
         isDragging = true;
         const c = getCoords(e);
-        startPointerX = c.x - imgOffsetX;
-        startPointerY = c.y - imgOffsetY;
+        startPointerX = c.x - imgOffsetX; startPointerY = c.y - imgOffsetY;
       }
     }, { passive: true });
-
     window.addEventListener('touchmove', (e) => {
       if (isDragging && e.touches.length === 1) {
         const c = getCoords(e);
-        imgOffsetX = c.x - startPointerX;
-        imgOffsetY = c.y - startPointerY;
+        imgOffsetX = c.x - startPointerX; imgOffsetY = c.y - startPointerY;
         render();
       }
     }, { passive: true });
-
     window.addEventListener('touchend', () => { isDragging = false; });
 
     document.getElementById('sliderRotate').addEventListener('input', (e) => {
@@ -1664,19 +1556,17 @@
       render();
     });
 
-    document.getElementById('sliderZoom').addEventListener('input', (e) => {
-      imgScale = parseFloat(e.target.value);
-      document.getElementById('zoomVal').textContent = Math.round(imgScale * 100) + '%';
-      render();
-    });
+    // Synced Zoom Sliders
+    sliderZoom.addEventListener('input', (e) => { syncZoomUI(e.target.value); render(); });
+    quickSliderZoom.addEventListener('input', (e) => { syncZoomUI(e.target.value); render(); });
 
     document.getElementById('btnResetPhotoPos').addEventListener('click', () => {
-      imgOffsetX = 0; imgOffsetY = 0; imgScale = 1; imgRotation = 0;
+      imgOffsetX = 0; imgOffsetY = 0; imgRotation = 0;
+      syncZoomUI(1.0);
       document.getElementById('sliderRotate').value = "0";
       document.getElementById('rotateVal').textContent = "0°";
-      document.getElementById('sliderZoom').value = "1";
-      document.getElementById('zoomVal').textContent = "100%";
       render();
+      showToast("รีเซ็ตตำแหน่งและขนาดภาพแล้ว");
     });
 
     sliderLine1Size.addEventListener('input', (e) => { line1SizeVal.textContent = e.target.value + 'px'; render(); });
@@ -1684,36 +1574,26 @@
     sliderLine3Size.addEventListener('input', (e) => { line3SizeVal.textContent = e.target.value + 'px'; render(); });
     sliderLine4Size.addEventListener('input', (e) => { line4SizeVal.textContent = e.target.value + 'px'; render(); });
     sliderTextTop.addEventListener('input', (e) => { textTopVal.textContent = e.target.value + 'px'; render(); });
-    
-    // Credit & Watermark Sliders
     sliderCreditSize.addEventListener('input', (e) => { creditSizeVal.textContent = e.target.value + 'px'; render(); });
     sliderCreditOpacity.addEventListener('input', (e) => { creditOpacityVal.textContent = e.target.value + '%'; render(); });
     sliderCreditOffsetX.addEventListener('input', (e) => { creditOffsetXVal.textContent = e.target.value; render(); });
     sliderCreditOffsetY.addEventListener('input', (e) => { creditOffsetYVal.textContent = e.target.value; render(); });
 
     selectCreditPos.addEventListener('change', (e) => {
-      const val = e.target.value;
-      sliderCreditOffsetX.value = 0;
-      sliderCreditOffsetY.value = 0;
-      creditOffsetXVal.textContent = '0';
-      creditOffsetYVal.textContent = '0';
-
-      if (val.startsWith('anchor-')) {
-        sliderCreditOpacity.value = 45;
-        creditOpacityVal.textContent = '45%';
+      sliderCreditOffsetX.value = 0; sliderCreditOffsetY.value = 0;
+      creditOffsetXVal.textContent = '0'; creditOffsetYVal.textContent = '0';
+      if (e.target.value.startsWith('anchor-')) {
+        sliderCreditOpacity.value = 45; creditOpacityVal.textContent = '45%';
       } else {
-        sliderCreditOpacity.value = 90;
-        creditOpacityVal.textContent = '90%';
+        sliderCreditOpacity.value = 90; creditOpacityVal.textContent = '90%';
         selectCreditBlend.value = 'source-over';
       }
       render();
     });
 
     document.getElementById('btnResetCreditOffset').addEventListener('click', () => {
-      sliderCreditOffsetX.value = 0;
-      sliderCreditOffsetY.value = 0;
-      creditOffsetXVal.textContent = '0';
-      creditOffsetYVal.textContent = '0';
+      sliderCreditOffsetX.value = 0; sliderCreditOffsetY.value = 0;
+      creditOffsetXVal.textContent = '0'; creditOffsetYVal.textContent = '0';
       render();
     });
 
@@ -1743,23 +1623,55 @@
       }
     });
 
-    function exportFile(format) {
+    function exportFile(format, silent = false) {
       const link = document.createElement('a');
       const ratioName = currentTpl === 'ad-bbc' ? '300x250-retina' : currentRatio.replace(':', '-');
       link.download = `kwd-${currentTpl}-${ratioName}-${Date.now()}.${format}`;
       
       if (format === 'webp') {
         link.href = canvas.toDataURL('image/webp', 0.90);
-        showToast("ดาวน์โหลด WebP (ไฟล์เบา เหมาะกับเว็บ) สำเร็จ!");
+        if (!silent) showToast("ดาวน์โหลด WebP (ไฟล์เบา เหมาะกับเว็บ) สำเร็จ!");
       } else if (format === 'png') {
         link.href = canvas.toDataURL('image/png');
-        showToast("ดาวน์โหลด PNG สำเร็จ!");
+        if (!silent) showToast("ดาวน์โหลด PNG สำเร็จ!");
       } else {
         link.href = canvas.toDataURL('image/jpeg', 0.95);
-        showToast("ดาวน์โหลด JPG สำเร็จ!");
+        if (!silent) showToast("ดาวน์โหลด JPG สำเร็จ!");
       }
       link.click();
     }
+
+    // Export Bundle: 16:9 WebP + 4:5 JPG
+    document.getElementById('btnExportBundle').addEventListener('click', () => {
+      const prevTpl = currentTpl;
+      const prevRatio = currentRatio;
+
+      // 1) Export 16:9 WebP (Clean Cover for WordPress)
+      currentTpl = 'cover';
+      applyRatioDimensions('16:9');
+      render();
+      exportFile('webp', true);
+
+      // 2) Export 4:5 JPG (Social Cover for Facebook)
+      setTimeout(() => {
+        applyRatioDimensions('4:5');
+        render();
+        exportFile('jpg', true);
+
+        // 3) Restore previous view
+        setTimeout(() => {
+          currentTpl = prevTpl;
+          if (prevTpl === 'ad-bbc') {
+            switchTemplate('ad-bbc');
+          } else {
+            applyRatioDimensions(prevRatio);
+            updateControlPanels();
+            render();
+          }
+          showToast("ส่งออกครบชุดแล้ว (เว็บ 16:9 WebP + เพจ 4:5 JPG)");
+        }, 300);
+      }, 300);
+    });
 
     document.getElementById('btnDownloadJpg').addEventListener('click', () => exportFile('jpg'));
     document.getElementById('btnDownloadTopJpg').addEventListener('click', () => exportFile('jpg'));
