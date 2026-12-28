@@ -934,42 +934,51 @@
       ctx.fillStyle = isLight ? "#e2e8f0" : "#1e293b";
       ctx.fillRect(0, isTopText ? textH - 2 : photoH, canvasWidth, 2);
 
-      const paragraphs = document.getElementById('inputSplitText').value
-        .split(/\n\s*\n/)
-        .map(p => p.trim())
-        .filter(Boolean);
-
+      const hasLogoTop = (currentRatio === "4:5" && document.getElementById('selectLogoOption').value === 'show');
       const baseFontSize = parseInt(document.getElementById('sliderSplitFontSize')?.value || 38, 10);
       const subFontSize = Math.max(24, baseFontSize - 3);
-      let curY = isTopText ? Math.max(165, Math.min(textH * 0.36, 195)) : (photoH + 62);
       const maxW = canvasWidth - 128;
 
-      paragraphs.forEach((p, idx) => {
-        const size = idx === 0 ? baseFontSize : subFontSize;
-        ctx.font = idx === 0 ? `600 ${size}px 'Prompt', sans-serif` : `400 ${size}px 'Prompt', sans-serif`;
-        ctx.fillStyle = isLight
-          ? (idx === 0 ? "#0f172a" : "#334155")
-          : (idx === 0 ? "#ffffff" : "rgba(255,255,255,0.92)");
-        const lineH = size * 1.42;
+      let curY = isTopText
+        ? (hasLogoTop ? Math.max(220, Math.min(textH * 0.42, 245)) : 112)
+        : (photoH + 72);
 
-        p.split('\n').forEach(subLine => {
-          let line = '';
-          subLine.split(' ').forEach(word => {
-            const test = line ? line + ' ' + word : word;
-            if (ctx.measureText(test).width > maxW && line) {
-              ctx.fillText(line, 64, curY);
-              curY += lineH;
-              line = word;
-            } else {
-              line = test;
-            }
-          });
-          if (line) {
+      const rawLines = document.getElementById('inputSplitText').value.split('\n');
+      let paragraphIndex = 0;
+      let sawContent = false;
+
+      rawLines.forEach((rawLine) => {
+        const trimmed = rawLine.trim();
+        if (!trimmed) {
+          if (sawContent) curY += Math.round(baseFontSize * 0.45);
+          return;
+        }
+
+        const size = paragraphIndex === 0 ? baseFontSize : subFontSize;
+        ctx.font = paragraphIndex === 0 ? `600 ${size}px 'Prompt', sans-serif` : `400 ${size}px 'Prompt', sans-serif`;
+        ctx.fillStyle = isLight
+          ? (paragraphIndex === 0 ? "#0f172a" : "#334155")
+          : (paragraphIndex === 0 ? "#ffffff" : "rgba(255,255,255,0.92)");
+        const lineH = size * 1.38;
+
+        let line = '';
+        trimmed.split(' ').forEach((word) => {
+          const test = line ? line + ' ' + word : word;
+          if (ctx.measureText(test).width > maxW && line) {
             ctx.fillText(line, 64, curY);
             curY += lineH;
+            line = word;
+          } else {
+            line = test;
           }
         });
-        curY += 14;
+        if (line) {
+          ctx.fillText(line, 64, curY);
+          curY += lineH;
+        }
+
+        paragraphIndex += 1;
+        sawContent = true;
       });
 
       if (document.getElementById('checkSplitArrow').checked) {
