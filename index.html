@@ -100,8 +100,8 @@
       </div>
 
       <div id="dropZone" class="flex-1 w-full flex items-center justify-center relative p-1">
-        <div class="relative flex items-center justify-center rounded-2xl overflow-hidden border border-zinc-200 bg-white p-1.5 shadow-sm max-w-full">
-          <canvas id="coverCanvas" class="rounded-xl cursor-grab active:cursor-grabbing select-none"></canvas>
+        <div class="relative flex items-center justify-center rounded-lg overflow-hidden border border-zinc-200 bg-white p-0 shadow-sm max-w-full">
+          <canvas id="coverCanvas" class="cursor-grab active:cursor-grabbing select-none"></canvas>
 
           <div id="dropOverlay" class="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center gap-2 opacity-0 pointer-events-none transition duration-200 z-30">
             <i data-lucide="upload-cloud" class="w-12 h-12 text-[#b31929]"></i>
@@ -516,10 +516,10 @@
         <!-- Style 3 -->
         <button type="button" data-logo-style="style3" class="logo-card-btn p-2.5 rounded-2xl border border-zinc-200 bg-white hover:bg-zinc-50 text-left space-y-2 transition">
           <div class="h-24 rounded-xl bg-gradient-to-b from-sky-200 to-zinc-200 p-2 flex items-start">
-            <span class="text-[11px] font-bold text-zinc-900 bg-white/75 border border-white px-2 py-0.5 rounded-lg">เขาวังเดลี่</span>
+            <span class="text-[11px] font-bold text-zinc-900 bg-white/75 border border-white px-2 py-0.5 rounded-[4px]">เขาวังเดลี่</span>
           </div>
           <div class="text-xs font-bold text-zinc-900 text-center">แบบที่ 3</div>
-          <div class="text-[10px] text-zinc-500 text-center leading-tight">Frosted Tag</div>
+          <div class="text-[10px] text-zinc-500 text-center leading-tight">Frosted 6px</div>
         </button>
 
         <!-- Hide -->
@@ -564,7 +564,7 @@
     let currentTpl = "cover";
     let currentRatio = "4:5";
     let coverPos = "bottom";
-    let currentLogoMode = "auto"; // auto | style1 | style3 | hide
+    let currentLogoMode = "auto";
     let canvasWidth = 1080;
     let canvasHeight = 1350;
 
@@ -622,7 +622,6 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // Logo Modal Controls
     const logoLabels = {
       auto: 'โลโก้: อัตโนมัติ ▾',
       style1: 'โลโก้: แบบที่ 1 ▾',
@@ -823,7 +822,7 @@
       updateWebpSizeEstimate();
     }
 
-    () {
+    function renderCoverTemplate() {
       drawPhoto(0, 0, canvasWidth, canvasHeight);
 
       if (currentRatio === "4:5") {
@@ -853,19 +852,17 @@
           const blockTotalH = textTotalH + dateH;
 
           const startY = coverPos === 'top'
-       ? (185 + yOffset)
-       : (canvasHeight - 135 - blockTotalH + yOffset);
+            ? (185 + yOffset)
+            : (canvasHeight - 135 - blockTotalH + yOffset);
           const showBar = checkAccentBar.checked;
           const barWidth = 34;
           const textX = showBar ? (barWidth + 34) : 64;
 
           if (showBar) {
-       ctx.fillStyle = inputAccentColor.value;
-       const barTop = startY - 8;
-       const barHeight = Math.max(48, blockTotalH + 6);
-       ctx.fillRect(0, barTop, barWidth, barHeight);
-     } barWidth, barHeight);
-            }
+            ctx.fillStyle = inputAccentColor.value;
+            const barTop = startY - 8;
+            const barHeight = Math.max(48, blockTotalH + 6);
+            ctx.fillRect(0, barTop, barWidth, barHeight);
           }
 
           ctx.textAlign = "left";
@@ -874,7 +871,6 @@
           ctx.shadowBlur = 12;
 
           let curY = startY;
-          // พาดหัวอยู่ล่าง: วางวันที่เหนือหัวข้อ
           if (showDate && coverPos === 'bottom') {
             ctx.font = `600 26px '${font}', sans-serif`;
             ctx.fillStyle = "rgba(255,255,255,0.88)";
@@ -889,7 +885,6 @@
             curY += (l.size * 1.34);
           });
 
-          // พาดหัวอยู่บน: วางวันที่ใต้หัวข้อ
           if (showDate && coverPos === 'top') {
             ctx.font = `600 26px '${font}', sans-serif`;
             ctx.fillStyle = "rgba(255,255,255,0.88)";
@@ -951,7 +946,7 @@
 
     function isTopLeftBright() {
       try {
-        const sample = ctx.getImageData(64, 56, 260, 100).data;
+        const sample = ctx.getImageData(48, 44, 240, 80).data;
         let sum = 0;
         let count = 0;
         for (let i = 0; i < sample.length; i += 16) {
@@ -965,8 +960,8 @@
     }
 
     function drawKhaowangLogo() {
-      const x = 64;
-      const y = 56;
+      const x = 48;
+      const y = 44;
       const label = "เขาวังเดลี่";
       const fontFamily = selectFont ? selectFont.value : "Prompt";
       const resolvedStyle = currentLogoMode === 'auto'
@@ -976,39 +971,37 @@
       ctx.save();
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.font = `800 44px '${fontFamily}', 'Kanit', sans-serif`;
+      ctx.font = `800 38px '${fontFamily}', 'Kanit', sans-serif`;
       const textW = ctx.measureText(label).width;
 
       if (resolvedStyle === 'style1') {
-        // แบบที่ 1: ตัวอักษรขาว + ม่านไล่เฉดดำด้านบน
-        const scrim = ctx.createLinearGradient(0, 0, 0, 320);
+        const scrim = ctx.createLinearGradient(0, 0, 0, 290);
         scrim.addColorStop(0, "rgba(0, 0, 0, 0.82)");
         scrim.addColorStop(0.55, "rgba(0, 0, 0, 0.34)");
         scrim.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = scrim;
-        ctx.fillRect(0, 0, canvasWidth, 320);
+        ctx.fillRect(0, 0, canvasWidth, 290);
 
         ctx.shadowColor = "rgba(0, 0, 0, 0.92)";
         ctx.shadowBlur = 14;
         ctx.fillStyle = "#ffffff";
-        ctx.fillText(label, x, y + 36);
+        ctx.fillText(label, x, y + 31);
       } else {
-        // แบบที่ 3: Frosted Tag ฝ้าขาวขุ่นโปร่งแสง + ตัวอักษรดำเข้ม
-        const padX = 24;
-        const boxH = 76;
+        const padX = 18;
+        const boxH = 62;
         const boxW = textW + padX * 2;
         const radius = 6;
 
         ctx.beginPath();
         ctx.roundRect(x, y, boxW, boxH, radius);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
         ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.94)";
         ctx.stroke();
 
-        ctx.shadowColor = "rgba(0, 0, 0, 0.12)";
-        ctx.shadowBlur = 4;
+        ctx.shadowColor = "rgba(0, 0, 0, 0.1)";
+        ctx.shadowBlur = 3;
         ctx.fillStyle = "#0f172a";
         ctx.fillText(label, x + padX, y + boxH / 2 + 1);
       }
@@ -1065,8 +1058,11 @@
         ctx.letterSpacing = "2px";
         ctx.fillText(credit.toUpperCase(), 0, 0);
       } else {
-        let bottomY = canvasHeight - (currentRatio === "4:5" ? 44 : (isCompact ? 14 : 26));
+        const safeRightPad = currentRatio === "4:5" ? 72 : (isCompact ? 16 : 36);
+        const safeBottomPad = currentRatio === "4:5" ? 48 : (isCompact ? 14 : 26);
+        let bottomY = canvasHeight - safeBottomPad;
         let posX = 0;
+
         if (pos === 'anchor-center-bottom') {
           posX = (canvasWidth / 2) + offsetX;
           bottomY = (currentRatio === "4:5" ? canvasHeight * 0.68 : canvasHeight * 0.85) + offsetY;
@@ -1077,7 +1073,7 @@
             ctx.beginPath(); ctx.roundRect(posX - textWidth / 2 - padX, bottomY - creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6); ctx.fill();
           }
         } else if (pos === 'horizontal-bottom-right') {
-          posX = canvasWidth - (currentRatio === "4:5" ? 64 : (isCompact ? 16 : 36)) + offsetX;
+          posX = Math.min(canvasWidth - safeRightPad, canvasWidth - safeRightPad + offsetX);
           bottomY += offsetY;
           ctx.textAlign = "right";
           if (hasBadge) {
@@ -1086,7 +1082,7 @@
             ctx.beginPath(); ctx.roundRect(posX - textWidth - padX, bottomY - creditFontSize - padY / 2, textWidth + padX * 2, creditFontSize + padY * 2, 6); ctx.fill();
           }
         } else {
-          posX = (currentRatio === "4:5" ? 64 : (isCompact ? 16 : 36)) + offsetX;
+          posX = Math.max(safeRightPad, safeRightPad + offsetX);
           bottomY += offsetY;
           ctx.textAlign = "left";
           if (hasBadge) {
