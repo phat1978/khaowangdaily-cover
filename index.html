@@ -1,46 +1,23 @@
 <!DOCTYPE html>
-<html lang="th" class="h-full bg-slate-950">
+<html lang="th" class="h-full bg-[#f4f4f5]">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>เขาวังเดลี่ Cover Studio - ระบบสร้างภาพข่าว (BBC Style)</title>
+  <title>เขาวังเดลี่ Cover Studio</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Kanit:wght@400;500;600;700;800;900&family=Noto+Serif+Thai:wght@600;700;800&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Kanit:wght@500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              DEFAULT: '#b31929',
-              dark: '#8b1320',
-              light: '#c41e3a'
-            }
-          },
-          fontFamily: {
-            bai: ['Bai Jamjuree', 'sans-serif'],
-            prompt: ['Prompt', 'sans-serif'],
-            kanit: ['Kanit', 'sans-serif'],
-            sarabun: ['Sarabun', 'sans-serif'],
-            serifthai: ['Noto Serif Thai', 'serif']
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
-    body { font-family: 'Prompt', sans-serif; }
+    body { font-family: 'Prompt', sans-serif; color: #1e293b; background-color: #f4f4f5; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #090d16; }
-    ::-webkit-scrollbar-thumb { background: #273147; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #f4f4f5; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 
     #coverCanvas {
       width: auto;
@@ -52,50 +29,55 @@
     }
     @media (min-width: 1024px) {
       #coverCanvas {
-        max-height: 78vh !important;
+        max-height: 74vh !important;
         max-width: 95% !important;
       }
     }
   </style>
 </head>
 
-<body class="min-h-full lg:h-full text-slate-100 flex flex-col antialiased selection:bg-[#b31929] selection:text-white bg-slate-950">
+<body class="min-h-full lg:h-full flex flex-col antialiased selection:bg-[#b31929] selection:text-white">
 
   <!-- TOP HEADER NAV -->
-  <header class="border-b border-slate-800/90 bg-slate-900/95 backdrop-blur sticky top-0 z-50 px-4 lg:px-8 py-2.5 flex items-center justify-between shadow-md shrink-0">
+  <header class="border-b border-zinc-200 bg-[#fafafa]/95 backdrop-blur sticky top-0 z-40 px-4 lg:px-6 py-2.5 flex items-center justify-between shadow-sm shrink-0">
     <div class="flex items-center gap-3">
-      <div class="w-10 h-10 rounded-full bg-[#b31929] flex flex-col items-center justify-center shadow-lg text-white font-black leading-none p-1 border border-white/20 select-none shrink-0">
-        <span class="text-[9px] font-bold tracking-tighter" style="font-family:'Kanit', sans-serif;">เขาวัง</span>
-        <span class="text-[9px] font-bold tracking-tighter mt-[-1px]" style="font-family:'Kanit', sans-serif;">เดลี่</span>
+      <div class="w-9 h-9 rounded-full bg-[#b31929] flex flex-col items-center justify-center shadow text-white font-black leading-none p-1 select-none shrink-0">
+        <span class="text-[8.5px] font-bold tracking-tighter" style="font-family:'Kanit', sans-serif;">เขาวัง</span>
+        <span class="text-[8.5px] font-bold tracking-tighter mt-[-1px]" style="font-family:'Kanit', sans-serif;">เดลี่</span>
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <span class="font-extrabold text-white text-base lg:text-lg tracking-wide">เขาวังเดลี่</span>
-          <span class="text-[11px] px-2 py-0.5 rounded-md bg-[#b31929]/20 text-rose-300 border border-rose-500/30 font-medium">Cover Studio</span>
+          <span class="font-extrabold text-zinc-900 text-base tracking-wide">เขาวังเดลี่</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-md bg-rose-50 text-[#b31929] border border-rose-200 font-medium">Cover Studio</span>
         </div>
-        <p class="text-[11px] text-slate-400 hidden sm:block">เครื่องมือสร้างภาพข่าว 4:5, 16:9, 3:2 และ 1:1</p>
+        <p class="text-[11px] text-zinc-500 hidden sm:block">โทนสว่างนุ่มตา • ปกเว็บ BBC คลีน / Facebook 4:5</p>
       </div>
     </div>
 
-    <!-- Batch WebP Link & Export Buttons Top Bar -->
     <div class="flex items-center gap-2">
-      <a href="https://phat1978.github.io/khaowangdaily-photo-webp/" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-emerald-300 bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/40 transition shadow-sm active:scale-95" title="เปิดระบบแปลงไฟล์ WebP แบบกลุ่ม (3-5+ ภาพ)">
-        <i data-lucide="images" class="w-4 h-4 text-emerald-400"></i>
-        <span class="hidden sm:inline">แปลงไฟล์ WebP</span>
+      <!-- ปุ่มเปิดโมดัลเลือกแบบโลโก้ 4:5 (สไตล์เดลินิวส์) -->
+      <button type="button" id="btnOpenLogoModal" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl text-zinc-800 bg-white hover:bg-zinc-100 border border-zinc-300 transition shadow-sm active:scale-95" title="เลือกแบบโลโก้บนภาพ 4:5">
+        <i data-lucide="shield" class="w-3.5 h-3.5 text-[#b31929]"></i>
+        <span id="logoModalBtnLabel">แบบที่ 1 / 3 ▾</span>
+      </button>
+
+      <a href="https://phat1978.github.io/khaowangdaily-photo-webp/" target="_blank" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+        <i data-lucide="images" class="w-3.5 h-3.5"></i>
+        <span>แปลง WebP</span>
       </a>
 
-      <button id="btnCopyImage" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl text-slate-200 bg-slate-800 hover:bg-slate-750 border border-slate-700 transition shadow-sm active:scale-95" title="คัดลอกรูปภาพ">
-        <i data-lucide="copy" class="w-4 h-4 text-rose-400"></i>
+      <button id="btnCopyImage" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl text-zinc-700 bg-white hover:bg-zinc-100 border border-zinc-300 transition active:scale-95" title="คัดลอกรูปภาพ">
+        <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-500"></i>
         <span class="hidden lg:inline">คัดลอก</span>
       </button>
 
-      <button id="btnDownloadTopWebp" class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl shadow-md active:scale-95 transition-all" title="บันทึก WebP ขนาดเบา สำหรับขึ้นเว็บ">
+      <button id="btnDownloadTopWebp" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs rounded-xl shadow-sm active:scale-95 transition">
         <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-        <span id="topWebpLabel">WebP (เว็บ)</span>
+        <span id="topWebpLabel">WebP</span>
       </button>
 
-      <button id="btnDownloadTopJpg" class="inline-flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-[#b31929] to-[#c41e3a] hover:from-[#c41e3a] hover:to-rose-600 text-white font-bold text-xs rounded-xl shadow-lg shadow-rose-950/40 active:scale-95 transition-all" title="บันทึก JPG สำหรับโซเชียล">
-        <i data-lucide="download" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+      <button id="btnDownloadTopJpg" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#b31929] hover:bg-[#991523] text-white font-semibold text-xs rounded-xl shadow-sm active:scale-95 transition">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i>
         <span>JPG</span>
       </button>
     </div>
@@ -105,492 +87,454 @@
   <main class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
 
     <!-- LEFT PANEL: Canvas Viewport -->
-    <section id="workspaceSection" class="w-full lg:flex-1 bg-slate-950 p-2 sm:p-4 lg:p-6 flex flex-col items-center justify-center relative border-b lg:border-b-0 lg:border-r border-slate-800/80 shrink-0">
+    <section class="w-full lg:flex-1 bg-[#f4f4f5] p-3 sm:p-4 lg:p-6 flex flex-col items-center justify-center relative border-b lg:border-b-0 lg:border-r border-zinc-200 shrink-0">
 
-      <div class="w-full flex items-center justify-between mb-2 text-xs text-slate-400 px-3 max-w-5xl">
+      <div class="w-full flex items-center justify-between mb-2 text-xs text-zinc-500 px-2 max-w-5xl">
         <div class="flex items-center gap-2">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
-          </span>
-          <span class="font-medium text-slate-300 text-xs sm:text-sm" id="modeTitle">Live Preview (ภาพปกข่าว)</span>
+          <span class="w-2 h-2 rounded-full bg-[#b31929]"></span>
+          <span class="font-medium text-zinc-700 text-xs sm:text-sm" id="modeTitle">Live Preview (ภาพโซเชียล 4:5)</span>
         </div>
-        <div id="canvasDimensionBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 font-mono text-[11px] sm:text-xs">
+        <div id="canvasDimensionBadge" class="px-2.5 py-0.5 rounded-lg bg-white border border-zinc-200 text-zinc-600 font-mono text-[11px]">
           1080 × 1350 px (4:5)
         </div>
       </div>
 
-      <div id="dropZone" class="flex-1 w-full flex items-center justify-center relative transition p-1">
-        <div class="relative flex items-center justify-center shadow-2xl rounded-2xl overflow-hidden border border-slate-800/90 bg-slate-900/40 p-1 backdrop-blur max-w-full">
-          <canvas id="coverCanvas" class="rounded-xl cursor-grab active:cursor-grabbing select-none shadow-2xl"></canvas>
+      <div id="dropZone" class="flex-1 w-full flex items-center justify-center relative p-1">
+        <div class="relative flex items-center justify-center rounded-2xl overflow-hidden border border-zinc-200 bg-white p-1.5 shadow-sm max-w-full">
+          <canvas id="coverCanvas" class="rounded-xl cursor-grab active:cursor-grabbing select-none"></canvas>
 
-          <div id="dropOverlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center gap-3 opacity-0 pointer-events-none transition duration-200 z-30">
-            <i data-lucide="upload-cloud" class="w-16 h-16 text-rose-500 animate-bounce"></i>
-            <span class="text-base font-bold text-white tracking-wide">วางรูปภาพที่นี่เพื่อเปลี่ยนภาพ</span>
+          <div id="dropOverlay" class="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center gap-2 opacity-0 pointer-events-none transition duration-200 z-30">
+            <i data-lucide="upload-cloud" class="w-12 h-12 text-[#b31929]"></i>
+            <span class="text-sm font-bold text-zinc-800">วางรูปภาพที่นี่เพื่อเปลี่ยนภาพ</span>
           </div>
         </div>
       </div>
 
-      <!-- Quick Zoom & Photo Actions Bar Under Canvas -->
-      <div class="w-full flex flex-wrap items-center justify-between gap-3 mt-2.5 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800/80 text-xs text-slate-400 max-w-5xl">
-        <div class="flex items-center gap-2.5 flex-1 min-w-[200px]">
-          <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
-          <input id="quickSliderZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-28 sm:w-40 accent-rose-600 h-1 bg-slate-700 rounded cursor-pointer">
-          <span id="quickZoomVal" class="font-mono text-slate-200 text-[11px] w-10">100%</span>
+      <!-- Quick Zoom & Photo Actions Bar -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-3 mt-3 px-3.5 py-2 rounded-xl bg-white border border-zinc-200 text-xs text-zinc-600 max-w-5xl shadow-sm">
+        <div class="flex items-center gap-2.5 flex-1 min-w-[180px]">
+          <i data-lucide="zoom-in" class="w-3.5 h-3.5 text-[#b31929] shrink-0"></i>
+          <input id="quickSliderZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-28 sm:w-40 accent-[#b31929] h-1 bg-zinc-200 rounded cursor-pointer">
+          <span id="quickZoomVal" class="font-mono text-zinc-700 text-[11px] w-10">100%</span>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
-          <label for="imageUpload" class="text-rose-400 hover:text-rose-300 font-semibold cursor-pointer underline flex items-center gap-1">
+          <label for="imageUpload" class="text-[#b31929] hover:text-[#8b1320] font-semibold cursor-pointer flex items-center gap-1">
             <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> เลือกรูป
           </label>
-          <button id="btnResetPhotoPos" class="text-slate-300 hover:text-white underline cursor-pointer">
+          <button id="btnResetPhotoPos" class="text-zinc-500 hover:text-zinc-800 underline cursor-pointer">
             รีเซ็ตภาพ
           </button>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT PANEL: Tabbed Controls -->
-    <aside class="w-full lg:w-[460px] xl:w-[490px] bg-slate-900 flex flex-col lg:overflow-hidden border-t lg:border-t-0 lg:border-l border-slate-800/80 shrink-0">
+    <!-- RIGHT PANEL: Controls -->
+    <aside class="w-full lg:w-[420px] xl:w-[450px] bg-[#fafafa] flex flex-col lg:overflow-hidden shrink-0">
 
       <!-- TAB NAVIGATION -->
-      <div class="grid grid-cols-3 gap-1 p-2.5 bg-slate-950/90 border-b border-slate-800 shrink-0">
-        <button type="button" data-tab="style" class="ctrl-tab-btn active-tab flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold bg-[#b31929] text-white transition">
+      <div class="grid grid-cols-3 gap-1 p-2.5 bg-white border-b border-zinc-200 shrink-0">
+        <button type="button" data-tab="style" class="ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold bg-[#b31929] text-white transition">
           <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
           <span>1. รูปแบบ</span>
         </button>
-        <button type="button" data-tab="text" class="ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition">
+        <button type="button" data-tab="text" class="ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition">
           <i data-lucide="type" class="w-3.5 h-3.5"></i>
           <span>2. ข้อความ</span>
         </button>
-        <button type="button" data-tab="media" class="ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition">
+        <button type="button" data-tab="media" class="ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition">
           <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
           <span>3. ภาพ/เครดิต</span>
         </button>
       </div>
 
       <!-- SCROLLABLE TAB CONTENT -->
-      <div class="flex-1 lg:overflow-y-auto p-4 lg:p-5 space-y-5">
+      <div class="flex-1 lg:overflow-y-auto p-4 space-y-4">
 
-        <!-- TAB 1: STYLE (TEMPLATE & RATIO) -->
-        <div id="tabPanelStyle" class="tab-panel space-y-5">
-          <!-- TEMPLATE SELECTOR -->
-          <div class="space-y-2 p-3.5 rounded-2xl border border-rose-500/30 bg-slate-950/80 shadow-md">
-            <label class="text-xs font-bold uppercase tracking-wider text-rose-300 flex items-center justify-between">
-              <span class="flex items-center gap-1.5">
-                <i data-lucide="layout-grid" class="w-4 h-4 text-rose-500"></i> เลือกเทมเพลต (Template Style)
-              </span>
+        <!-- TAB 1: STYLE -->
+        <div id="tabPanelStyle" class="tab-panel space-y-4">
+          <div class="space-y-2 p-3.5 rounded-2xl border border-zinc-200 bg-white">
+            <label class="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
+              <i data-lucide="layout-grid" class="w-4 h-4 text-[#b31929]"></i> เลือกเทมเพลต
             </label>
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" data-tpl="cover" class="tpl-btn active-tpl p-2.5 rounded-xl border border-rose-600 bg-rose-600/20 text-rose-200 font-semibold text-xs text-left transition">
+              <button type="button" data-tpl="cover" class="tpl-btn p-3 rounded-xl border-2 border-[#b31929] bg-rose-50/70 text-[#b31929] font-semibold text-xs text-left transition">
                 <div class="font-bold">1. ภาพข่าว / ปกข่าว</div>
-                <div class="text-[10px] text-slate-400 font-normal">คลีนเว็บ หรือ ใส่พาดหัว</div>
+                <div class="text-[10px] text-zinc-500 font-normal mt-0.5">คลีนเว็บ หรือ ใส่พาดหัว</div>
               </button>
-              <button type="button" data-tpl="split" class="tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
-                <div class="font-bold">2. สไลด์เนื้อหา (Split)</div>
-                <div class="text-[10px] text-slate-400 font-normal">แบ่งข้อความ & รูป (ดำ/ขาว)</div>
-              </button>
-              <button type="button" data-tpl="clean-text" class="tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
-                <div class="font-bold">3. สไลด์ข้อความล้วน</div>
-                <div class="text-[10px] text-slate-400 font-normal">พื้นหลังขาว คมชัด 100%</div>
-              </button>
-              <button type="button" data-tpl="quote" class="tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
-                <div class="font-bold">4. สไลด์โควทคำพูด</div>
-                <div class="text-[10px] text-slate-400 font-normal">เครื่องหมายคำพูด “ ใหญ่</div>
-              </button>
-              <button type="button" data-tpl="location" class="tpl-btn col-span-2 p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition">
+              <button type="button" data-tpl="location" class="tpl-btn p-3 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 font-semibold text-xs text-left transition">
                 <div class="font-bold">5. สถานที่และวันที่</div>
-                <div class="text-[10px] text-slate-400 font-normal">จุดแดง ■ ระบุพิกัดข่าว</div>
+                <div class="text-[10px] text-zinc-500 font-normal mt-0.5">จุดแดง ■ ระบุพิกัดข่าว</div>
               </button>
             </div>
           </div>
 
-          <!-- ASPECT RATIO -->
-          <div id="aspectRatioBox" class="space-y-2 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-            <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+          <div id="aspectRatioBox" class="space-y-2 p-3.5 rounded-2xl border border-zinc-200 bg-white">
+            <label class="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
               <i data-lucide="proportions" class="w-4 h-4 text-[#b31929]"></i> สัดส่วนรูปภาพ
             </label>
             <div class="grid grid-cols-4 gap-2 pt-1">
-              <button type="button" data-ratio="4:5" class="ratio-btn active-ratio flex flex-col items-center justify-center p-2 rounded-xl border border-rose-600 bg-rose-600/15 text-rose-200 font-semibold text-xs transition">
+              <button type="button" data-ratio="4:5" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border-2 border-[#b31929] bg-rose-50/70 text-[#b31929] font-semibold text-xs transition">
                 <span class="font-bold text-sm">4:5</span>
-                <span class="text-[10px] text-slate-300">โซเชียล</span>
+                <span class="text-[10px] text-zinc-600">โซเชียล</span>
               </button>
-              <button type="button" data-ratio="16:9" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
+              <button type="button" data-ratio="16:9" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 font-semibold text-xs transition">
                 <span class="font-bold text-sm">16:9</span>
-                <span class="text-[10px] text-emerald-400">ปกเว็บคลีน</span>
+                <span class="text-[10px] text-emerald-700">ปกเว็บ</span>
               </button>
-              <button type="button" data-ratio="3:2" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
+              <button type="button" data-ratio="3:2" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 font-semibold text-xs transition">
                 <span class="font-bold text-sm">3:2</span>
-                <span class="text-[10px] text-amber-300">เนื้อหาข่าว</span>
+                <span class="text-[10px] text-amber-700">ในข่าว</span>
               </button>
-              <button type="button" data-ratio="1:1" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition">
+              <button type="button" data-ratio="1:1" class="ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 font-semibold text-xs transition">
                 <span class="font-bold text-sm">1:1</span>
-                <span class="text-[10px] text-sky-300">จัตุรัสคลีน</span>
+                <span class="text-[10px] text-sky-700">จัตุรัส</span>
               </button>
             </div>
           </div>
 
-          <button type="button" onclick="switchTab('text')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-            <span>ไปที่ขั้นตอน 2: แก้ไขข้อความ</span>
+          <button type="button" onclick="switchTab('text')" class="w-full py-2.5 rounded-xl bg-white hover:bg-zinc-100 border border-zinc-300 text-zinc-700 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+            <span>ไปขั้นตอน 2: แก้ไขข้อความ</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
         </div>
 
-        <!-- TAB 2: TEXT & TEMPLATE CONTENT -->
-        <div id="tabPanelText" class="tab-panel hidden space-y-4">
-          <!-- 1. SETTINGS: COVER SLIDE -->
-          <div id="panelCover" class="space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+        <!-- TAB 2: TEXT -->
+        <div id="tabPanelText" class="tab-panel hidden space-y-3.5">
+          <!-- COVER PANEL (4:5) -->
+          <div id="panelCover" class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
                 <i data-lucide="type" class="w-4 h-4 text-[#b31929]"></i> พาดหัวข่าว (1-4 บรรทัด)
               </label>
               <div class="flex items-center gap-1.5 text-[11px]">
-                <button type="button" id="btnClearHeadlines" class="px-2 py-0.5 rounded border border-rose-500/40 bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 flex items-center gap-1 transition" title="ล้างข้อความพาดหัวทั้ง 4 บรรทัด">
+                <button type="button" id="btnClearHeadlines" class="px-2 py-0.5 rounded border border-rose-200 bg-rose-50 hover:bg-rose-100 text-[#b31929] flex items-center gap-1">
                   <i data-lucide="eraser" class="w-3 h-3"></i> ล้าง
                 </button>
-                <button type="button" id="btnCoverTop" class="px-2 py-0.5 rounded border border-slate-700 bg-slate-800 text-slate-300">บน</button>
-                <button type="button" id="btnCoverBottom" class="px-2 py-0.5 rounded border border-rose-500 bg-rose-500/20 text-rose-200">ล่าง</button>
+                <button type="button" id="btnCoverTop" class="px-2 py-0.5 rounded border border-zinc-300 bg-white text-zinc-600">บน</button>
+                <button type="button" id="btnCoverBottom" class="px-2 py-0.5 rounded border border-[#b31929] bg-rose-50 text-[#b31929] font-semibold">ล่าง</button>
               </div>
             </div>
 
-            <div class="flex items-center justify-between bg-slate-950/70 p-2.5 rounded-xl border border-slate-800 text-xs">
-              <label class="inline-flex items-center gap-2 cursor-pointer text-slate-200 font-medium">
+            <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-zinc-200 text-xs">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-zinc-700 font-medium">
                 <input type="checkbox" id="checkAccentBar" checked class="accent-[#b31929] w-4 h-4 rounded">
                 <span class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-4 bg-[#b31929] rounded-none inline-block"></span>
-                  แถบสีแดงชิดซ้าย (BBC Accent Bar)
+                  <span class="w-2 h-4 bg-[#b31929] inline-block"></span>
+                  แถบสีแดงชิดขอบซ้าย (BBC)
                 </span>
               </label>
-              <input type="color" id="inputAccentColor" value="#b31929" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0" title="เลือกสีแถบข้าง">
+              <input type="color" id="inputAccentColor" value="#b31929" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
             </div>
 
-            <!-- บรรทัดที่ 1 -->
-            <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+            <!-- วันที่ (Optional - ค่าเริ่มต้นปิดไว้) -->
+            <div class="bg-white p-2.5 rounded-xl border border-zinc-200 space-y-2 text-xs">
+              <label class="inline-flex items-center gap-2 cursor-pointer text-zinc-700 font-medium">
+                <input type="checkbox" id="checkShowDate" class="accent-[#b31929] w-4 h-4 rounded">
+                <span>แสดงวันที่เกาะบล็อกพาดหัว</span>
+              </label>
+              <input type="text" id="inputCoverDate" value="2 ม.ค. 2570" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs text-zinc-800 focus:outline-none focus:border-[#b31929]" placeholder="เช่น 2 ม.ค. 2570">
+            </div>
+
+            <!-- บรรทัด 1 -->
+            <div class="space-y-1.5 bg-white p-2.5 rounded-xl border border-zinc-200">
               <div class="flex items-center justify-between">
-                <span class="text-xs text-white font-semibold">บรรทัดที่ 1</span>
+                <span class="text-xs text-zinc-700 font-semibold">บรรทัดที่ 1</span>
                 <div class="flex items-center gap-2">
                   <input type="color" id="inputLine1Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
-                  <span id="line1SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
-                  <input id="sliderLine1Size" type="range" min="30" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
+                  <span id="line1SizeVal" class="text-[10px] text-zinc-500 font-mono">54px</span>
+                  <input id="sliderLine1Size" type="range" min="30" max="100" value="54" class="w-16 accent-[#b31929] h-1 bg-zinc-200 rounded">
                 </div>
               </div>
-              <input type="text" id="inputLine1" value="รื้อจริง เคลียร์จริง 500 เมตร" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+              <input type="text" id="inputLine1" value="รื้อจริง เคลียร์จริง 500 เมตร" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900">
             </div>
 
-            <!-- บรรทัดที่ 2 -->
-            <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+            <!-- บรรทัด 2 -->
+            <div class="space-y-1.5 bg-white p-2.5 rounded-xl border border-zinc-200">
               <div class="flex items-center justify-between">
-                <span class="text-xs text-white font-semibold">บรรทัดที่ 2</span>
+                <span class="text-xs text-zinc-700 font-semibold">บรรทัดที่ 2</span>
                 <div class="flex items-center gap-2">
                   <input type="color" id="inputLine2Color" value="#facc15" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
-                  <span id="line2SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
-                  <input id="sliderLine2Size" type="range" min="30" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
+                  <span id="line2SizeVal" class="text-[10px] text-zinc-500 font-mono">54px</span>
+                  <input id="sliderLine2Size" type="range" min="30" max="100" value="54" class="w-16 accent-[#b31929] h-1 bg-zinc-200 rounded">
                 </div>
               </div>
-              <input type="text" id="inputLine2" value="สายสื่อสารซอยวัดยาง" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+              <input type="text" id="inputLine2" value="สายสื่อสารซอยวัดยาง" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900">
             </div>
 
-            <!-- บรรทัดที่ 3 -->
-            <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+            <!-- บรรทัด 3 -->
+            <div class="space-y-1.5 bg-white p-2.5 rounded-xl border border-zinc-200">
               <div class="flex items-center justify-between">
-                <span class="text-xs text-slate-200 font-semibold">บรรทัดที่ 3</span>
+                <span class="text-xs text-zinc-700 font-semibold">บรรทัดที่ 3</span>
                 <div class="flex items-center gap-2">
                   <input type="color" id="inputLine3Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
-                  <span id="line3SizeVal" class="text-[10px] text-slate-400 font-mono">54px</span>
-                  <input id="sliderLine3Size" type="range" min="20" max="100" value="54" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
+                  <span id="line3SizeVal" class="text-[10px] text-zinc-500 font-mono">54px</span>
+                  <input id="sliderLine3Size" type="range" min="20" max="100" value="54" class="w-16 accent-[#b31929] h-1 bg-zinc-200 rounded">
                 </div>
               </div>
-              <input type="text" id="inputLine3" value="จบปัญหาสายรกตา?" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white">
+              <input type="text" id="inputLine3" value="จบปัญหาสายรกตา?" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900">
             </div>
 
-            <!-- บรรทัดที่ 4 -->
-            <div class="space-y-1.5 bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80">
+            <!-- บรรทัด 4 -->
+            <div class="space-y-1.5 bg-white p-2.5 rounded-xl border border-zinc-200">
               <div class="flex items-center justify-between">
-                <span class="text-xs text-rose-300 font-semibold">บรรทัดที่ 4 (เว้นว่างได้)</span>
+                <span class="text-xs text-zinc-500 font-semibold">บรรทัดที่ 4 (เว้นว่างได้)</span>
                 <div class="flex items-center gap-2">
                   <input type="color" id="inputLine4Color" value="#ffffff" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0">
-                  <span id="line4SizeVal" class="text-[10px] text-slate-400 font-mono">48px</span>
-                  <input id="sliderLine4Size" type="range" min="20" max="100" value="48" class="w-16 accent-rose-600 h-1 bg-slate-800 rounded">
+                  <span id="line4SizeVal" class="text-[10px] text-zinc-500 font-mono">48px</span>
+                  <input id="sliderLine4Size" type="range" min="20" max="100" value="48" class="w-16 accent-[#b31929] h-1 bg-zinc-200 rounded">
                 </div>
               </div>
-              <input type="text" id="inputLine4" value="" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" placeholder="เว้นว่างได้ถ้ามี 3 บรรทัด">
+              <input type="text" id="inputLine4" value="" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900" placeholder="เว้นว่างได้ถ้ามี 3 บรรทัด">
             </div>
 
-            <!-- เลือกฟอนต์ & Y-Offset -->
             <div class="grid grid-cols-2 gap-3 pt-1">
               <div>
-                <label class="text-[11px] text-slate-400 block mb-1">ฟอนต์ตัวหนังสือ</label>
-                <select id="selectFont" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none">
-                  <option value="Prompt" selected>Prompt (โมเดิร์น BBC)</option>
-                  <option value="Bai Jamjuree">Bai Jamjuree (คมชัด)</option>
-                  <option value="Kanit">Kanit (มาตรฐานข่าว)</option>
-                  <option value="Sarabun">Sarabun (สุภาพ ชัดเจน)</option>
+                <label class="text-[11px] text-zinc-500 block mb-1">ฟอนต์</label>
+                <select id="selectFont" class="w-full bg-white border border-zinc-300 rounded-xl px-2.5 py-1.5 text-xs text-zinc-800 focus:outline-none">
+                  <option value="Prompt" selected>Prompt (โมเดิร์น)</option>
+                  <option value="Bai Jamjuree">Bai Jamjuree</option>
+                  <option value="Kanit">Kanit</option>
+                  <option value="Sarabun">Sarabun</option>
                 </select>
               </div>
               <div>
-                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                  <span>เลื่อนขึ้น-ลง (Y-Offset)</span>
-                  <span id="textTopVal" class="font-mono text-slate-300">0px</span>
+                <div class="flex justify-between text-[11px] text-zinc-500 mb-1">
+                  <span>เลื่อนขึ้น-ลง (Y)</span>
+                  <span id="textTopVal" class="font-mono text-zinc-700">0px</span>
                 </div>
-                <input id="sliderTextTop" type="range" min="-300" max="300" step="5" value="0" class="w-full accent-rose-600 h-1.5 bg-slate-800 rounded mt-2">
+                <input id="sliderTextTop" type="range" min="-300" max="300" step="5" value="0" class="w-full accent-[#b31929] h-1.5 bg-zinc-200 rounded mt-2">
               </div>
             </div>
           </div>
 
           <!-- แจ้งเตือนเมื่อเลือกสัดส่วนคลีน (16:9, 3:2, 1:1) -->
-          <div id="cleanRatioNotice" class="hidden p-4 rounded-2xl border border-emerald-500/30 bg-emerald-950/30 text-xs text-emerald-200 space-y-1.5">
+          <div id="cleanRatioNotice" class="hidden p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-xs text-emerald-900 space-y-1.5">
             <div class="font-bold flex items-center gap-1.5">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-              โหมดภาพคลีนไม่มีพาดหัว (สำหรับเว็บไซต์)
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+              โหมดภาพคลีนแบบ BBC (สำหรับเว็บไซต์)
             </div>
-            <p class="text-[11px] text-slate-300">สัดส่วน 16:9 / 3:2 / 1:1 ถูกตั้งค่าให้ไม่มีพาดหัวและโลโก้เพื่อให้เหมาะกับ WordPress หากต้องการใส่พาดหัวให้สลับไปใช้สัดส่วน 4:5</p>
+            <p class="text-[11px] text-emerald-800">สัดส่วน 16:9 / 3:2 / 1:1 ไม่มีพาดหัวและโลโก้ มีเพียงเครดิตภาพเล็กๆ หากต้องการใส่พาดหัวให้สลับเป็น 4:5</p>
           </div>
 
-          <!-- 2. SETTINGS: SPLIT SLIDE -->
-          <div id="panelSplit" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="text-[11px] text-slate-400 block mb-1">การจัดวางข้อความ & รูป</label>
-                <select id="selectSplitOrder" class="w-full bg-slate-900 border border-slate-700 text-xs px-2 py-1.5 rounded-lg text-slate-200">
-                  <option value="text-top" selected>ข้อความบน / รูปภาพล่าง</option>
-                  <option value="text-bottom">รูปภาพบน / ข้อความล่าง</option>
-                </select>
-              </div>
-              <div>
-                <label class="text-[11px] text-slate-400 block mb-1">สีพื้นหลังกล่องข้อความ</label>
-                <select id="selectSplitTheme" class="w-full bg-slate-900 border border-slate-700 text-xs px-2 py-1.5 rounded-lg text-slate-200">
-                  <option value="dark">พื้นดำ / ตัวขาว</option>
-                  <option value="light" selected>พื้นขาว / ตัวดำ</option>
-                </select>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>สัดส่วนพื้นที่ข้อความ</span>
-                <span id="splitRatioVal" class="font-mono text-slate-300">44%</span>
-              </div>
-              <input id="sliderSplitRatio" type="range" min="35" max="55" step="1" value="44" class="w-full accent-rose-600 h-1.5 bg-slate-800 rounded cursor-pointer">
-            </div>
-            <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>ขนาดตัวอักษร</span>
-                <span id="splitFontSizeVal" class="font-mono text-slate-300">38px</span>
-              </div>
-              <input id="sliderSplitFontSize" type="range" min="28" max="52" step="1" value="38" class="w-full accent-rose-600 h-1.5 bg-slate-800 rounded cursor-pointer">
-            </div>
-            <textarea id="inputSplitText" rows="6" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
-            <div class="flex items-center justify-between text-xs">
-              <label class="flex items-center gap-1.5 text-slate-300">
-                <input type="checkbox" id="checkSplitArrow" class="accent-[#b31929] rounded">
-                <span>แสดงลูกศรขวา ( > )</span>
-              </label>
-              <button type="button" id="btnSplitAddBullet" class="text-[11px] text-rose-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">+ หัวข้อ (•)</button>
-            </div>
-          </div>
-
-          <!-- 3. SETTINGS: CLEAN TEXT SLIDE -->
-          <div id="panelCleanText" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-            <label class="text-xs font-bold text-slate-200">ข้อความบนพื้นหลังสีขาว 100%</label>
-            <textarea id="inputCleanText" rows="7" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
-          </div>
-
-          <!-- 4. SETTINGS: QUOTE SLIDE -->
-          <div id="panelQuote" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-            <label class="text-xs font-bold text-slate-200">ข้อความคำพูด (Quote)</label>
-            <textarea id="inputQuoteBody" rows="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2.5 text-xs text-white leading-relaxed"></textarea>
-            <input type="text" id="inputQuoteAuthor" value="ภาสกร ภาสุรกาญจน์" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-            <input type="text" id="inputQuoteRole" value="ผู้จัดการการไฟฟ้าส่วนภูมิภาคจังหวัดเพชรบุรี" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
-          </div>
-
-          <!-- 5. SETTINGS: LOCATION & DATE TAG -->
-          <div id="panelLocation" class="hidden space-y-3 p-3.5 rounded-2xl border border-slate-800 bg-slate-950/70">
-            <label class="text-xs font-bold text-slate-200">สถานที่และวันที่รายงานข่าว</label>
+          <!-- LOCATION PANEL -->
+          <div id="panelLocation" class="hidden space-y-3 p-3.5 rounded-2xl border border-zinc-200 bg-white">
+            <label class="text-xs font-bold text-zinc-700">สถานที่และวันที่รายงานข่าว</label>
             <div class="space-y-2">
               <div class="flex items-center gap-2">
                 <span class="w-3 h-3 bg-[#b31929] inline-block shrink-0"></span>
-                <input type="text" id="inputLocName" value="ซอยวัดยาง–รร.วัดดอนไก่เตี้ยเก่า จ.เพชรบุรี" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold">
+                <input type="text" id="inputLocName" value="ซอยวัดยาง–รร.วัดดอนไก่เตี้ยเก่า จ.เพชรบุรี" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs text-zinc-900 font-semibold">
               </div>
-              <input type="text" id="inputLocDate" value="28 ธ.ค. 2569" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-300">
+              <input type="text" id="inputLocDate" value="2 ม.ค. 2570" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs text-zinc-700">
             </div>
           </div>
         </div>
 
-        <!-- TAB 3: MEDIA, LOGO & CREDIT -->
-        <div id="tabPanelMedia" class="tab-panel hidden space-y-4">
-          <!-- PHOTO TOOLS -->
-          <div id="photoControlsBox" class="space-y-3 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+        <!-- TAB 3: MEDIA & CREDIT -->
+        <div id="tabPanelMedia" class="tab-panel hidden space-y-3.5">
+          <div class="space-y-3 bg-white p-3.5 rounded-xl border border-zinc-200">
             <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+              <label class="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
                 <i data-lucide="image" class="w-4 h-4 text-[#b31929]"></i> จัดการรูปถ่าย
               </label>
-              <span id="rotateVal" class="text-xs font-mono text-slate-400">0°</span>
+              <span id="rotateVal" class="text-xs font-mono text-zinc-500">0°</span>
             </div>
 
             <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <div class="flex justify-between text-[11px] text-zinc-500 mb-1">
                 <span>หมุนแก้ภาพเอียง</span>
-                <button id="btnResetRotate" class="text-rose-400 hover:underline">ตรง (0°)</button>
+                <button id="btnResetRotate" class="text-[#b31929] hover:underline">ตรง (0°)</button>
               </div>
-              <input id="sliderRotate" type="range" min="-45" max="45" step="0.5" value="0" class="w-full accent-rose-600 h-1 bg-slate-800 rounded">
+              <input id="sliderRotate" type="range" min="-45" max="45" step="0.5" value="0" class="w-full accent-[#b31929] h-1 bg-zinc-200 rounded">
             </div>
 
             <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+              <div class="flex justify-between text-[11px] text-zinc-500 mb-1">
                 <span>ซูมภาพ (Zoom)</span>
-                <span id="zoomVal" class="font-mono text-slate-300">100%</span>
+                <span id="zoomVal" class="font-mono text-zinc-700">100%</span>
               </div>
-              <input id="sliderZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-full accent-rose-600 h-1 bg-slate-800 rounded">
+              <input id="sliderZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-full accent-[#b31929] h-1 bg-zinc-200 rounded">
             </div>
           </div>
 
-          <!-- LOGO SETTINGS -->
-          <div id="logoControlsBox" class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="text-xs text-slate-200 font-semibold flex items-center gap-1.5">
-                <i data-lucide="shield" class="w-4 h-4 text-[#b31929]"></i>
-                <span>แสดงโลโก้เขาวังเดลี่</span>
-              </label>
-              <select id="selectLogoOption" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
-                <option value="show" selected>แสดงซ้ายบน</option>
-                <option value="hide">ซ่อนโลโก้</option>
-              </select>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] text-slate-400">สไตล์โลโก้บนภาพ</span>
-              <select id="selectLogoStyle" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
-                <option value="auto" selected>อัตโนมัติ (1 หรือ 3 ตามแสง)</option>
-                <option value="style1">แบบที่ 1: ขาว + ม่านดำไล่เฉด</option>
-                <option value="style3">แบบที่ 3: Frosted Tag ฝ้าขาวขุ่น</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- PHOTO CREDIT & ANTI-CROP WATERMARK SUITE -->
-          <div id="creditBoxSection" class="space-y-3 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+          <div class="space-y-3 bg-white p-3.5 rounded-xl border border-zinc-200">
             <div class="flex items-center justify-between">
-              <label class="text-xs text-slate-200 font-semibold flex items-center gap-1.5">
-                <i data-lucide="camera" class="w-3.5 h-3.5 text-rose-400"></i>
-                <span>เครดิตภาพ & ลายน้ำกันครอป</span>
+              <label class="text-xs text-zinc-700 font-bold flex items-center gap-1.5">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-[#b31929]"></i>
+                <span>เครดิตภาพ</span>
               </label>
-              <button type="button" id="btnResetCreditOffset" class="text-[10px] text-rose-400 hover:underline">รีเซ็ตตำแหน่ง</button>
+              <button type="button" id="btnResetCreditOffset" class="text-[10px] text-[#b31929] hover:underline">รีเซ็ตตำแหน่ง</button>
             </div>
 
-            <input type="text" id="inputCredit" value="KHAOWANGDAILY" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-rose-500" placeholder="ใส่เครดิตภาพ หรือเว้นว่างได้">
+            <input type="text" id="inputCredit" value="KHAOWANGDAILY" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-3 py-2 text-xs text-zinc-800 focus:outline-none focus:border-[#b31929]" placeholder="ใส่เครดิตภาพ หรือเว้นว่างได้">
 
-            <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="text-[11px] text-slate-400 block mb-1">ตำแหน่งวาง (กันครอป)</label>
-                <select id="selectCreditPos" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-200 focus:outline-none">
-                  <option value="vertical-right-bottom" selected>แนวตั้ง ชิดขวาล่าง (BBC)</option>
+                <label class="text-[11px] text-zinc-500 block mb-1">ตำแหน่งวาง</label>
+                <select id="selectCreditPos" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-2 py-1.5 text-xs text-zinc-800 focus:outline-none">
+                  <option value="vertical-right-bottom" selected>แนวตั้ง ชิดขวาล่าง</option>
                   <option value="vertical-right-top">แนวตั้ง ชิดขวาบน</option>
-                  <option value="anchor-mid-right">แนวตั้ง กลางภาพเยื้องขวา (กันครอป)</option>
-                  <option value="anchor-mid-left">แนวตั้ง กลางภาพเยื้องซ้าย (กันครอป)</option>
-                  <option value="anchor-center-bottom">แนวนอน กึ่งกลางเหนือพาดหัว (กันครอป)</option>
-                  <option value="horizontal-bottom-right">แนวนอน ชิดขวาล่าง</option>
-                  <option value="horizontal-bottom-left">แนวนอน ชิดซ้ายล่าง</option>
+                  <option value="anchor-mid-right">แนวตั้ง กลางภาพขวา</option>
+                  <option value="anchor-mid-left">แนวตั้ง กลางภาพซ้าย</option>
+                  <option value="anchor-center-bottom">แนวนอน กลางล่าง</option>
+                  <option value="horizontal-bottom-right">แนวนอน ขวาล่าง</option>
+                  <option value="horizontal-bottom-left">แนวนอน ซ้ายล่าง</option>
                 </select>
               </div>
-
               <div>
-                <label class="text-[11px] text-slate-400 block mb-1">สีตัวหนังสือ & แถบรอง</label>
-                <select id="selectCreditStyle" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1.5 text-xs text-slate-200 focus:outline-none">
-                  <option value="white-plain" selected>ตัวหนังสือสีขาว (เงาดำ)</option>
-                  <option value="black-plain">ตัวหนังสือสีดำ (เงาขาว)</option>
-                  <option value="white-badge">ตัวขาว + แถบดำโปร่งแสง</option>
-                  <option value="black-badge">ตัวดำ + แถบขาวโปร่งแสง</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <div>
-                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                  <span>ความโปร่งแสง</span>
-                  <span id="creditOpacityVal" class="font-mono text-slate-300">90%</span>
-                </div>
-                <input id="sliderCreditOpacity" type="range" min="15" max="100" step="5" value="90" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
-              </div>
-
-              <div>
-                <label class="text-[11px] text-slate-400 block mb-1">โหมดซึมกลืนภาพ</label>
-                <select id="selectCreditBlend" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-2 py-1 text-xs text-slate-200 focus:outline-none">
-                  <option value="source-over" selected>ปกติ (Normal)</option>
-                  <option value="overlay">กลืนพื้นผิว (Overlay - เนียนลบยาก)</option>
+                <label class="text-[11px] text-zinc-500 block mb-1">สี & แถบรอง</label>
+                <select id="selectCreditStyle" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-2 py-1.5 text-xs text-zinc-800 focus:outline-none">
+                  <option value="white-plain" selected>ตัวขาว (เงาดำ)</option>
+                  <option value="black-plain">ตัวดำ (เงาขาว)</option>
+                  <option value="white-badge">ตัวขาว + แถบดำ</option>
+                  <option value="black-badge">ตัวดำ + แถบขาว</option>
                 </select>
               </div>
             </div>
 
-            <div class="pt-1">
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>ขนาดตัวหนังสือเครดิต</span>
-                <span id="creditSizeVal" class="font-mono text-slate-300">18px</span>
-              </div>
-              <input id="sliderCreditSize" type="range" min="10" max="32" step="1" value="18" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 pt-1">
-              <div>
-                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                  <span>ขยับ ซ้าย-ขวา (X)</span>
-                  <span id="creditOffsetXVal" class="font-mono text-slate-300">0</span>
+            <details class="pt-1 border-t border-zinc-100">
+              <summary class="text-[11px] font-semibold text-zinc-500 cursor-pointer hover:text-zinc-800 select-none">
+                ตั้งค่าเพิ่มเติม (ความโปร่งแสง / X-Y / Overlay)
+              </summary>
+              <div class="space-y-2.5 pt-2.5">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <div class="flex justify-between text-[11px] text-zinc-500 mb-1">
+                      <span>ความโปร่งแสง</span>
+                      <span id="creditOpacityVal" class="font-mono text-zinc-700">90%</span>
+                    </div>
+                    <input id="sliderCreditOpacity" type="range" min="15" max="100" step="5" value="90" class="w-full accent-[#b31929] h-1 bg-zinc-200 rounded">
+                  </div>
+                  <div>
+                    <label class="text-[11px] text-zinc-500 block mb-1">โหมดซึมกลืนภาพ</label>
+                    <select id="selectCreditBlend" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-2 py-1 text-xs text-zinc-800">
+                      <option value="source-over" selected>ปกติ (Normal)</option>
+                      <option value="overlay">Overlay</option>
+                    </select>
+                  </div>
                 </div>
-                <input id="sliderCreditOffsetX" type="range" min="-450" max="450" step="5" value="0" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
-              </div>
-              <div>
-                <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                  <span>ขยับ บน-ล่าง (Y)</span>
-                  <span id="creditOffsetYVal" class="font-mono text-slate-300">0</span>
+                <div>
+                  <div class="flex justify-between text-[11px] text-zinc-500 mb-1">
+                    <span>ขนาดเครดิต</span>
+                    <span id="creditSizeVal" class="font-mono text-zinc-700">18px</span>
+                  </div>
+                  <input id="sliderCreditSize" type="range" min="10" max="32" step="1" value="18" class="w-full accent-[#b31929] h-1 bg-zinc-200 rounded">
                 </div>
-                <input id="sliderCreditOffsetY" type="range" min="-500" max="500" step="5" value="0" class="w-full accent-rose-600 cursor-pointer h-1 bg-slate-800 rounded-lg">
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <div class="flex justify-between text-[11px] text-zinc-500 mb-1">
+                      <span>ขยับ X</span>
+                      <span id="creditOffsetXVal" class="font-mono text-zinc-700">0</span>
+                    </div>
+                    <input id="sliderCreditOffsetX" type="range" min="-450" max="450" step="5" value="0" class="w-full accent-[#b31929] h-1 bg-zinc-200 rounded">
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] text-zinc-500 mb-1">
+                      <span>ขยับ Y</span>
+                      <span id="creditOffsetYVal" class="font-mono text-zinc-700">0</span>
+                    </div>
+                    <input id="sliderCreditOffsetY" type="range" min="-500" max="500" step="5" value="0" class="w-full accent-[#b31929] h-1 bg-zinc-200 rounded">
+                  </div>
+                </div>
               </div>
-            </div>
+            </details>
           </div>
         </div>
-
       </div>
 
-      <!-- STICKY FOOTER: EXPORT BUTTONS -->
-      <div class="p-3.5 bg-slate-950/95 border-t border-slate-800 space-y-2 shrink-0">
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 space-y-1">
+      <!-- STICKY FOOTER: EXPORT -->
+      <div class="p-3.5 bg-white border-t border-zinc-200 space-y-2 shrink-0">
+        <div class="bg-zinc-50 border border-zinc-200 rounded-xl px-3 py-2 space-y-1">
           <div class="flex items-center justify-between text-[11px]">
-            <label for="sliderWebpQuality" class="text-slate-300 font-semibold flex items-center gap-1.5">
-              <i data-lucide="gauge" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <label for="sliderWebpQuality" class="text-zinc-700 font-semibold flex items-center gap-1.5">
+              <i data-lucide="gauge" class="w-3.5 h-3.5 text-emerald-600"></i>
               <span>คุณภาพ WebP (ขึ้นเว็บ)</span>
             </label>
             <div class="flex items-center gap-2 font-mono">
-              <span id="webpEstSize" class="text-slate-400 text-[10px]">~— KB</span>
-              <span id="webpQualityVal" class="text-emerald-300 font-bold">83%</span>
+              <span id="webpEstSize" class="text-zinc-500 text-[10px]">~— KB</span>
+              <span id="webpQualityVal" class="text-emerald-700 font-bold">83%</span>
             </div>
           </div>
-          <input id="sliderWebpQuality" type="range" min="70" max="95" step="1" value="83" class="w-full accent-emerald-500 h-1.5 bg-slate-800 rounded cursor-pointer">
+          <input id="sliderWebpQuality" type="range" min="70" max="95" step="1" value="83" class="w-full accent-emerald-600 h-1.5 bg-zinc-200 rounded cursor-pointer">
         </div>
 
-        <button id="btnExportBundle" class="w-full py-2.5 px-3 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-2 text-xs active:scale-[0.98] transition-all cursor-pointer" title="บันทึกทั้งภาพเว็บ 16:9 (WebP) และภาพเพจ 4:5 (JPG) พร้อมกัน">
+        <button id="btnExportBundle" class="w-full py-2.5 px-3 bg-zinc-800 hover:bg-zinc-900 text-white font-semibold rounded-xl shadow-sm flex items-center justify-center gap-2 text-xs active:scale-[0.98] transition cursor-pointer">
           <i data-lucide="layers" class="w-4 h-4"></i>
-          <span>ส่งออกครบชุด (เว็บ 16:9 WebP + เพจ 4:5 JPG)</span>
+          <span>ส่งออกครบชุด (16:9 WebP + 4:5 JPG)</span>
         </button>
 
         <div class="grid grid-cols-2 gap-2">
-          <button id="btnDownloadJpg" class="w-full py-2.5 px-3 bg-gradient-to-r from-[#b31929] via-[#c41e3a] to-rose-600 hover:from-[#c41e3a] hover:to-rose-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-1.5 text-xs active:scale-[0.98] transition-all cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+          <button id="btnDownloadJpg" class="w-full py-2.5 px-3 bg-[#b31929] hover:bg-[#991523] text-white font-semibold rounded-xl shadow-sm flex items-center justify-center gap-1.5 text-xs active:scale-[0.98] transition cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>JPG (โซเชียล)</span>
           </button>
 
-          <button id="btnDownloadWebp" class="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center gap-1.5 text-xs active:scale-[0.98] transition-all cursor-pointer">
-            <i data-lucide="globe" class="w-3.5 h-3.5 stroke-[2.5]"></i>
-            <span id="footerWebpLabel">WebP (ขึ้นเว็บ)</span>
+          <button id="btnDownloadWebp" class="w-full py-2.5 px-3 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold rounded-xl shadow-sm flex items-center justify-center gap-1.5 text-xs active:scale-[0.98] transition cursor-pointer">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+            <span id="footerWebpLabel">WebP (เว็บ)</span>
           </button>
         </div>
 
-        <button id="btnDownloadPng" class="w-full py-1.5 px-4 bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700/80 font-medium rounded-xl flex items-center justify-center gap-2 text-[11px] transition cursor-pointer">
-          <i data-lucide="file-image" class="w-3.5 h-3.5 text-slate-400"></i>
-          <span>บันทึกแบบ PNG ไม่บีบอัด (Lossless)</span>
+        <button id="btnDownloadPng" class="w-full py-1.5 px-4 bg-zinc-100 hover:bg-zinc-200 text-zinc-600 font-medium rounded-xl flex items-center justify-center gap-2 text-[11px] transition cursor-pointer">
+          <i data-lucide="file-image" class="w-3.5 h-3.5"></i>
+          <span>บันทึก PNG ไม่บีบอัด (Lossless)</span>
         </button>
       </div>
     </aside>
   </main>
 
-  <div id="toastMessage" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-rose-500/50 text-white px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2 text-xs font-medium opacity-0 pointer-events-none transition-all duration-300 z-50">
+  <!-- MODAL เลือกแบบโลโก้บนภาพ 4:5 (สไตล์เดลินิวส์) -->
+  <div id="logoStyleModal" class="fixed inset-0 z-50 bg-zinc-900/40 backdrop-blur-[2px] flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-zinc-200 rounded-3xl shadow-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-zinc-900">เลือกแบบโลโก้บนภาพ 4:5</h3>
+          <p class="text-xs text-zinc-500">สลับได้ตลอด รูปภาพและข้อความพาดหัวยังอยู่ครบ</p>
+        </div>
+        <button type="button" id="btnCloseLogoModal" class="px-3 py-1 rounded-xl border border-zinc-200 text-xs font-semibold text-zinc-600 hover:bg-zinc-100">ปิด</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <!-- Auto -->
+        <button type="button" data-logo-style="auto" class="logo-card-btn p-2.5 rounded-2xl border-2 border-[#b31929] bg-rose-50/50 text-left space-y-2 transition">
+          <div class="h-24 rounded-xl bg-gradient-to-b from-slate-700 to-slate-400 p-2 flex items-start">
+            <span class="text-[11px] font-bold text-white drop-shadow">เขาวังเดลี่</span>
+          </div>
+          <div class="text-xs font-bold text-zinc-900 text-center">อัตโนมัติ</div>
+          <div class="text-[10px] text-zinc-500 text-center leading-tight">สลับ 1/3 ตามแสง</div>
+        </button>
+
+        <!-- Style 1 -->
+        <button type="button" data-logo-style="style1" class="logo-card-btn p-2.5 rounded-2xl border border-zinc-200 bg-white hover:bg-zinc-50 text-left space-y-2 transition">
+          <div class="h-24 rounded-xl bg-gradient-to-b from-zinc-900 via-zinc-700 to-zinc-500 p-2 flex items-start">
+            <span class="text-[11px] font-bold text-white drop-shadow">เขาวังเดลี่</span>
+          </div>
+          <div class="text-xs font-bold text-zinc-900 text-center">แบบที่ 1</div>
+          <div class="text-[10px] text-zinc-500 text-center leading-tight">ขาว + ม่านดำ</div>
+        </button>
+
+        <!-- Style 3 -->
+        <button type="button" data-logo-style="style3" class="logo-card-btn p-2.5 rounded-2xl border border-zinc-200 bg-white hover:bg-zinc-50 text-left space-y-2 transition">
+          <div class="h-24 rounded-xl bg-gradient-to-b from-sky-200 to-zinc-200 p-2 flex items-start">
+            <span class="text-[11px] font-bold text-zinc-900 bg-white/75 border border-white px-2 py-0.5 rounded-lg">เขาวังเดลี่</span>
+          </div>
+          <div class="text-xs font-bold text-zinc-900 text-center">แบบที่ 3</div>
+          <div class="text-[10px] text-zinc-500 text-center leading-tight">Frosted Tag</div>
+        </button>
+
+        <!-- Hide -->
+        <button type="button" data-logo-style="hide" class="logo-card-btn p-2.5 rounded-2xl border border-zinc-200 bg-white hover:bg-zinc-50 text-left space-y-2 transition">
+          <div class="h-24 rounded-xl bg-zinc-100 border border-dashed border-zinc-300 flex items-center justify-center">
+            <span class="text-[10px] text-zinc-400">ไม่มีโลโก้</span>
+          </div>
+          <div class="text-xs font-bold text-zinc-900 text-center">ซ่อนโลโก้</div>
+          <div class="text-[10px] text-zinc-500 text-center leading-tight">แสดงภาพคลีน</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastMessage" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-zinc-900 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-medium opacity-0 pointer-events-none transition-all duration-300 z-50">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
     <span id="toastText">บันทึกภาพสำเร็จ!</span>
   </div>
@@ -613,9 +557,14 @@
     const topWebpLabel = document.getElementById('topWebpLabel');
     const footerWebpLabel = document.getElementById('footerWebpLabel');
 
+    const logoStyleModal = document.getElementById('logoStyleModal');
+    const btnOpenLogoModal = document.getElementById('btnOpenLogoModal');
+    const logoModalBtnLabel = document.getElementById('logoModalBtnLabel');
+
     let currentTpl = "cover";
     let currentRatio = "4:5";
     let coverPos = "bottom";
+    let currentLogoMode = "auto"; // auto | style1 | style3 | hide
     let canvasWidth = 1080;
     let canvasHeight = 1350;
 
@@ -648,8 +597,8 @@
         if (webpEstSize) {
           webpEstSize.textContent = `~${kb} KB`;
           webpEstSize.className = approxBytes > 250 * 1024
-            ? 'text-amber-300 text-[10px] font-semibold'
-            : 'text-emerald-300/90 text-[10px]';
+            ? 'text-amber-700 text-[10px] font-semibold'
+            : 'text-emerald-700 text-[10px]';
         }
         if (topWebpLabel) topWebpLabel.textContent = `WebP (~${kb}KB)`;
         if (footerWebpLabel) footerWebpLabel.textContent = `WebP (~${kb}KB)`;
@@ -663,11 +612,9 @@
       document.getElementById('tabPanelMedia').classList.toggle('hidden', tabName !== 'media');
 
       document.querySelectorAll('.ctrl-tab-btn').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.className = "ctrl-tab-btn active-tab flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold bg-[#b31929] text-white transition";
-        } else {
-          btn.className = "ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition";
-        }
+        btn.className = btn.dataset.tab === tabName
+          ? "ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold bg-[#b31929] text-white transition"
+          : "ctrl-tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 transition";
       });
     }
 
@@ -675,8 +622,43 @@
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
+    // Logo Modal Controls
+    const logoLabels = {
+      auto: 'โลโก้: อัตโนมัติ ▾',
+      style1: 'โลโก้: แบบที่ 1 ▾',
+      style3: 'โลโก้: แบบที่ 3 ▾',
+      hide: 'โลโก้: ซ่อน ▾'
+    };
+
+    function syncLogoModalUI() {
+      logoModalBtnLabel.textContent = logoLabels[currentLogoMode] || 'แบบที่ 1 / 3 ▾';
+      document.querySelectorAll('.logo-card-btn').forEach(btn => {
+        const active = btn.dataset.logoStyle === currentLogoMode;
+        btn.className = active
+          ? "logo-card-btn p-2.5 rounded-2xl border-2 border-[#b31929] bg-rose-50/50 text-left space-y-2 transition"
+          : "logo-card-btn p-2.5 rounded-2xl border border-zinc-200 bg-white hover:bg-zinc-50 text-left space-y-2 transition";
+      });
+    }
+
+    btnOpenLogoModal.addEventListener('click', () => logoStyleModal.classList.remove('hidden'));
+    document.getElementById('btnCloseLogoModal').addEventListener('click', () => logoStyleModal.classList.add('hidden'));
+    logoStyleModal.addEventListener('click', (e) => {
+      if (e.target === logoStyleModal) logoStyleModal.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.logo-card-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLogoMode = btn.dataset.logoStyle;
+        syncLogoModalUI();
+        logoStyleModal.classList.add('hidden');
+        render();
+      });
+    });
+
     const checkAccentBar = document.getElementById('checkAccentBar');
     const inputAccentColor = document.getElementById('inputAccentColor');
+    const checkShowDate = document.getElementById('checkShowDate');
+    const inputCoverDate = document.getElementById('inputCoverDate');
     const selectFont = document.getElementById('selectFont');
     const sliderTextTop = document.getElementById('sliderTextTop');
     const textTopVal = document.getElementById('textTopVal');
@@ -728,10 +710,6 @@
       quickZoomVal.textContent = pct;
     }
 
-    document.getElementById('inputSplitText').value = "PEA ร่วมมือ กสทช. หน่วยงานสื่อสาร และเทศบาลเมืองเพชรบุรี รื้อถอนและจัดระเบียบสายสื่อสารที่ไม่ได้ใช้งาน ระยะทาง 500 เมตร\n\nตั้งแต่ปากทางเข้าซอยวัดยางไปจนถึงปากทางโรงเรียนวัดดอนไก่เตี้ยเก่า เพื่อปรับปรุงโครงข่ายโทรคมนาคมให้สวยงามและปลอดภัยต่อประชาชน";
-    document.getElementById('inputCleanText').value = "รื้อถอนและจัดระเบียบสายสื่อสารที่ไม่ได้ใช้งาน ตั้งแต่ปากทางเข้าซอยวัดยางไปจนถึงปากทางโรงเรียนวัดดอนไก่เตี้ยเก่า รวมระยะทาง 500 เมตร";
-    document.getElementById('inputQuoteBody').value = "มุ่งเน้นการปรับปรุงและพัฒนาโครงข่ายโทรคมนาคมให้เป็นระเบียบเรียบร้อย สวยงาม และปลอดภัยต่อประชาชน";
-
     function showToast(msg) {
       document.getElementById('toastText').textContent = msg;
       const t = document.getElementById('toastMessage');
@@ -740,7 +718,7 @@
       setTimeout(() => {
         t.classList.remove('opacity-100');
         t.classList.add('opacity-0', 'pointer-events-none');
-      }, 2800);
+      }, 2500);
     }
 
     function updateControlPanels() {
@@ -749,30 +727,18 @@
 
       document.getElementById('panelCover').classList.toggle('hidden', !isSocialCover);
       document.getElementById('cleanRatioNotice').classList.toggle('hidden', !isCleanCover);
-      document.getElementById('logoControlsBox').classList.toggle('hidden', currentRatio !== '4:5');
+      btnOpenLogoModal.classList.toggle('hidden', currentRatio !== '4:5');
 
-      document.getElementById('panelSplit').classList.toggle('hidden', currentTpl !== 'split');
-      document.getElementById('panelCleanText').classList.toggle('hidden', currentTpl !== 'clean-text');
-      document.getElementById('panelQuote').classList.toggle('hidden', currentTpl !== 'quote');
       document.getElementById('panelLocation').classList.toggle('hidden', currentTpl !== 'location');
-
       document.getElementById('aspectRatioBox').classList.toggle('hidden', currentTpl !== 'cover');
-      document.getElementById('photoControlsBox').classList.toggle('hidden', currentTpl === 'clean-text');
-      document.getElementById('creditBoxSection').classList.toggle('hidden', currentTpl === 'clean-text');
 
       if (currentTpl === 'cover') {
-        if (currentRatio === '4:5') modeTitle.textContent = "Live Preview (ภาพโซเชียล 4:5 พร้อมพาดหัว & โลโก้)";
-        else if (currentRatio === '16:9') modeTitle.textContent = "Live Preview (ภาพปกเว็บ 16:9 คลีนตา)";
-        else if (currentRatio === '3:2') modeTitle.textContent = "Live Preview (ภาพประกอบข่าว 3:2 คลีนตา)";
-        else modeTitle.textContent = "Live Preview (ภาพจัตุรัส 1:1 คลีนตา)";
-      } else if (currentTpl === 'split') {
-        modeTitle.textContent = "Live Preview (สไลด์เนื้อหา Split)";
-      } else if (currentTpl === 'clean-text') {
-        modeTitle.textContent = "Live Preview (สไลด์ข้อความล้วนพื้นขาว)";
-      } else if (currentTpl === 'quote') {
-        modeTitle.textContent = "Live Preview (สไลด์โควทคำพูด)";
-      } else if (currentTpl === 'location') {
-        modeTitle.textContent = "Live Preview (ภาพระบุสถานที่และวันที่)";
+        if (currentRatio === '4:5') modeTitle.textContent = "Live Preview (ภาพโซเชียล 4:5)";
+        else if (currentRatio === '16:9') modeTitle.textContent = "Live Preview (ปกเว็บ 16:9 คลีนแบบ BBC)";
+        else if (currentRatio === '3:2') modeTitle.textContent = "Live Preview (ภาพประกอบข่าว 3:2)";
+        else modeTitle.textContent = "Live Preview (ภาพจัตุรัส 1:1)";
+      } else {
+        modeTitle.textContent = "Live Preview (สถานที่และวันที่)";
       }
     }
 
@@ -789,50 +755,46 @@
 
       document.querySelectorAll('.ratio-btn').forEach(b => {
         b.className = b.dataset.ratio === ratio
-          ? "ratio-btn active-ratio flex flex-col items-center justify-center p-2 rounded-xl border border-rose-600 bg-rose-600/15 text-rose-200 font-semibold text-xs transition"
-          : "ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs transition";
+          ? "ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border-2 border-[#b31929] bg-rose-50/70 text-[#b31929] font-semibold text-xs transition"
+          : "ratio-btn flex flex-col items-center justify-center p-2 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 font-semibold text-xs transition";
       });
-    }
-
-    function switchTemplate(tpl) {
-      currentTpl = tpl;
-      applyRatioDimensions(currentRatio);
-
-      document.querySelectorAll('.tpl-btn').forEach(btn => {
-        btn.className = btn.dataset.tpl === tpl
-          ? "tpl-btn active-tpl p-2.5 rounded-xl border border-rose-600 bg-rose-600/20 text-rose-200 font-semibold text-xs text-left transition"
-          : "tpl-btn p-2.5 rounded-xl border border-slate-700 bg-slate-800/70 text-slate-300 hover:bg-slate-800 font-semibold text-xs text-left transition";
-      });
-
-      updateControlPanels();
-      render();
     }
 
     document.querySelectorAll('.tpl-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTemplate(btn.dataset.tpl));
+      btn.addEventListener('click', () => {
+        currentTpl = btn.dataset.tpl;
+        if (currentTpl === 'location') applyRatioDimensions('4:5');
+        else applyRatioDimensions(currentRatio);
+
+        document.querySelectorAll('.tpl-btn').forEach(b => {
+          b.className = b.dataset.tpl === currentTpl
+            ? "tpl-btn p-3 rounded-xl border-2 border-[#b31929] bg-rose-50/70 text-[#b31929] font-semibold text-xs text-left transition"
+            : "tpl-btn p-3 rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-700 hover:bg-zinc-100 font-semibold text-xs text-left transition";
+        });
+
+        updateControlPanels();
+        render();
+      });
     });
 
     document.getElementById('btnClearHeadlines').addEventListener('click', () => {
-      inputLine1.value = '';
-      inputLine2.value = '';
-      inputLine3.value = '';
-      inputLine4.value = '';
+      inputLine1.value = ''; inputLine2.value = ''; inputLine3.value = ''; inputLine4.value = '';
       render();
       inputLine1.focus();
-      showToast("ล้างข้อความพาดหัวทั้ง 4 บรรทัดแล้ว");
+      showToast("ล้างข้อความพาดหัวแล้ว");
     });
 
     document.getElementById('btnCoverTop').addEventListener('click', () => {
       coverPos = 'top';
-      document.getElementById('btnCoverTop').className = "px-2 py-0.5 rounded border border-rose-500 bg-rose-500/20 text-rose-200";
-      document.getElementById('btnCoverBottom').className = "px-2 py-0.5 rounded border border-slate-700 bg-slate-800 text-slate-300";
+      document.getElementById('btnCoverTop').className = "px-2 py-0.5 rounded border border-[#b31929] bg-rose-50 text-[#b31929] font-semibold";
+      document.getElementById('btnCoverBottom').className = "px-2 py-0.5 rounded border border-zinc-300 bg-white text-zinc-600";
       render();
     });
 
     document.getElementById('btnCoverBottom').addEventListener('click', () => {
       coverPos = 'bottom';
-      document.getElementById('btnCoverBottom').className = "px-2 py-0.5 rounded border border-rose-500 bg-rose-500/20 text-rose-200";
-      document.getElementById('btnCoverTop').className = "px-2 py-0.5 rounded border border-slate-700 bg-slate-800 text-slate-300";
+      document.getElementById('btnCoverBottom').className = "px-2 py-0.5 rounded border border-[#b31929] bg-rose-50 text-[#b31929] font-semibold";
+      document.getElementById('btnCoverTop').className = "px-2 py-0.5 rounded border border-zinc-300 bg-white text-zinc-600";
       render();
     });
 
@@ -847,27 +809,17 @@
     function render() {
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
-      if (currentTpl === 'clean-text') {
-        renderCleanTextTemplate();
-      } else if (currentTpl === 'quote') {
-        renderQuoteTemplate();
-      } else if (currentTpl === 'location') {
+      if (currentTpl === 'location') {
         renderLocationTemplate();
-      } else if (currentTpl === 'split') {
-        renderSplitTemplate();
       } else {
         renderCoverTemplate();
       }
 
-      if (currentRatio === "4:5" && document.getElementById('selectLogoOption').value === 'show') {
-        const isSplitLightTop = (currentTpl === 'split' && document.getElementById('selectSplitOrder').value === 'text-top' && (document.getElementById('selectSplitTheme')?.value || 'light') === 'light');
-        drawKhaowangLogo(currentTpl === 'clean-text' || isSplitLightTop);
+      if (currentRatio === "4:5" && currentLogoMode !== 'hide') {
+        drawKhaowangLogo();
       }
 
-      if (currentTpl !== 'clean-text') {
-        drawCredit();
-      }
-
+      drawCredit();
       updateWebpSizeEstimate();
     }
 
@@ -876,8 +828,8 @@
 
       if (currentRatio === "4:5") {
         const grad = ctx.createLinearGradient(0, coverPos === 'top' ? 0 : canvasHeight, 0, coverPos === 'top' ? canvasHeight * 0.6 : canvasHeight * 0.4);
-        grad.addColorStop(0, "rgba(0,0,0,0.95)");
-        grad.addColorStop(0.7, "rgba(0,0,0,0.45)");
+        grad.addColorStop(0, "rgba(0,0,0,0.92)");
+        grad.addColorStop(0.7, "rgba(0,0,0,0.42)");
         grad.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvasWidth, canvasHeight);
@@ -888,18 +840,21 @@
           { text: inputLine3.value.trim(), size: parseInt(sliderLine3Size.value, 10), color: inputLine3Color.value },
           { text: inputLine4.value.trim(), size: parseInt(sliderLine4Size.value, 10), color: inputLine4Color.value }
         ];
-
         const lines = rawLines.filter(item => item.text.length > 0);
+        const showDate = checkShowDate.checked && inputCoverDate.value.trim().length > 0;
+        const dateText = inputCoverDate.value.trim();
 
         if (lines.length > 0) {
           const yOffset = parseInt(sliderTextTop.value, 10);
           const font = selectFont.value;
-          let totalH = 0;
-          lines.forEach(l => { totalH += (l.size * 1.34); });
+          const dateH = showDate ? 42 : 0;
+          let textTotalH = 0;
+          lines.forEach(l => { textTotalH += (l.size * 1.34); });
+          const blockTotalH = textTotalH + dateH;
 
-          let startY = coverPos === 'top'
+          const startY = coverPos === 'top'
             ? (205 + yOffset)
-            : (canvasHeight - 160 - totalH + yOffset);
+            : (canvasHeight - 160 - blockTotalH + yOffset);
           const showBar = checkAccentBar.checked;
           const barWidth = 34;
           const textX = showBar ? (barWidth + 34) : 64;
@@ -907,10 +862,10 @@
           if (showBar) {
             ctx.fillStyle = inputAccentColor.value;
             if (coverPos === 'top') {
-              ctx.fillRect(0, startY - 10, barWidth, totalH + 20);
+              ctx.fillRect(0, startY - 10, barWidth, blockTotalH + 20);
             } else {
               const bottomEdge = canvasHeight - 135 + yOffset;
-              const barHeight = Math.max(totalH + 24, bottomEdge - startY);
+              const barHeight = Math.max(blockTotalH + 24, bottomEdge - startY);
               ctx.fillRect(0, startY - 10, barWidth, barHeight);
             }
           }
@@ -921,119 +876,31 @@
           ctx.shadowBlur = 12;
 
           let curY = startY;
+          // พาดหัวอยู่ล่าง: วางวันที่เหนือหัวข้อ
+          if (showDate && coverPos === 'bottom') {
+            ctx.font = `600 26px '${font}', sans-serif`;
+            ctx.fillStyle = "rgba(255,255,255,0.88)";
+            ctx.fillText(dateText, textX, curY + 24);
+            curY += dateH;
+          }
+
           lines.forEach(l => {
             ctx.font = `700 ${l.size}px '${font}', sans-serif`;
             ctx.fillStyle = l.color;
             ctx.fillText(l.text, textX, curY + (l.size * 0.85));
             curY += (l.size * 1.34);
           });
+
+          // พาดหัวอยู่บน: วางวันที่ใต้หัวข้อ
+          if (showDate && coverPos === 'top') {
+            ctx.font = `600 26px '${font}', sans-serif`;
+            ctx.fillStyle = "rgba(255,255,255,0.88)";
+            ctx.fillText(dateText, textX, curY + 26);
+          }
+
           ctx.shadowBlur = 0;
         }
       }
-    }
-
-    function renderSplitTemplate() {
-      const isTopText = document.getElementById('selectSplitOrder').value === 'text-top';
-      const isLight = (document.getElementById('selectSplitTheme')?.value || 'light') === 'light';
-      const ratioPct = parseInt(document.getElementById('sliderSplitRatio')?.value || 44, 10) / 100;
-      const textH = Math.round(canvasHeight * ratioPct);
-      const photoH = canvasHeight - textH;
-      const textY = isTopText ? 0 : photoH;
-      const photoY = isTopText ? textH : 0;
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, photoY, canvasWidth, photoH);
-      ctx.clip();
-      drawPhoto(0, photoY, canvasWidth, photoH);
-      ctx.restore();
-
-      ctx.fillStyle = isLight ? "#ffffff" : "#000000";
-      ctx.fillRect(0, textY, canvasWidth, textH);
-      ctx.fillStyle = isLight ? "#e2e8f0" : "#1e293b";
-      ctx.fillRect(0, isTopText ? textH - 2 : photoH, canvasWidth, 2);
-
-      const hasLogoTop = (currentRatio === "4:5" && document.getElementById('selectLogoOption').value === 'show');
-      const baseFontSize = parseInt(document.getElementById('sliderSplitFontSize')?.value || 38, 10);
-      const subFontSize = Math.max(24, baseFontSize - 3);
-      const maxW = canvasWidth - 128;
-
-      let curY = isTopText
-        ? (hasLogoTop ? Math.max(220, Math.min(textH * 0.42, 245)) : 112)
-        : (photoH + 72);
-
-      const rawLines = document.getElementById('inputSplitText').value.split('\n');
-      let paragraphIndex = 0;
-      let sawContent = false;
-
-      rawLines.forEach((rawLine) => {
-        const trimmed = rawLine.trim();
-        if (!trimmed) {
-          if (sawContent) curY += Math.round(baseFontSize * 0.45);
-          return;
-        }
-
-        const size = paragraphIndex === 0 ? baseFontSize : subFontSize;
-        ctx.font = paragraphIndex === 0 ? `600 ${size}px 'Prompt', sans-serif` : `400 ${size}px 'Prompt', sans-serif`;
-        ctx.fillStyle = isLight
-          ? (paragraphIndex === 0 ? "#0f172a" : "#334155")
-          : (paragraphIndex === 0 ? "#ffffff" : "rgba(255,255,255,0.92)");
-        const lineH = size * 1.38;
-
-        let line = '';
-        trimmed.split(' ').forEach((word) => {
-          const test = line ? line + ' ' + word : word;
-          if (ctx.measureText(test).width > maxW && line) {
-            ctx.fillText(line, 64, curY);
-            curY += lineH;
-            line = word;
-          } else {
-            line = test;
-          }
-        });
-        if (line) {
-          ctx.fillText(line, 64, curY);
-          curY += lineH;
-        }
-
-        paragraphIndex += 1;
-        sawContent = true;
-      });
-
-      if (document.getElementById('checkSplitArrow').checked) {
-        drawNextArrow(isTopText ? textH : photoH);
-      }
-    }
-
-    function renderCleanTextTemplate() {
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-      ctx.font = `600 44px 'Prompt', sans-serif`;
-      ctx.fillStyle = "#111827";
-      wrapText(document.getElementById('inputCleanText').value, 72, 260, canvasWidth - 144, 44 * 1.6);
-    }
-
-    function renderQuoteTemplate() {
-      const grad = ctx.createLinearGradient(0, 0, 0, canvasHeight);
-      grad.addColorStop(0, "#1f242d");
-      grad.addColorStop(1, "#0a0c10");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-      ctx.font = "800 130px 'Kanit', sans-serif";
-      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-      ctx.textAlign = "center";
-      ctx.fillText("“", canvasWidth / 2, 250);
-
-      ctx.font = `600 42px 'Prompt', sans-serif`;
-      ctx.fillStyle = "#ffffff";
-      wrapTextCentered(document.getElementById('inputQuoteBody').value, canvasWidth / 2, 330, canvasWidth - 160, 42 * 1.6);
-
-      const author = document.getElementById('inputQuoteAuthor').value.trim();
-      const role = document.getElementById('inputQuoteRole').value.trim();
-      if (author) { ctx.font = "700 28px 'Prompt', sans-serif"; ctx.fillStyle = "#ffffff"; ctx.fillText(author, canvasWidth / 2, canvasHeight - 210); }
-      if (role) { ctx.font = "400 23px 'Prompt', sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.7)"; ctx.fillText(role, canvasWidth / 2, canvasHeight - 165); }
-      ctx.textAlign = "left";
     }
 
     function renderLocationTemplate() {
@@ -1061,7 +928,7 @@
 
     function drawPhoto(x, y, w, h) {
       if (!isNewsImageLoaded || newsImage.width === 0) {
-        ctx.fillStyle = "#161d2a";
+        ctx.fillStyle = "#e4e4e7";
         ctx.fillRect(x, y, w, h);
         return;
       }
@@ -1084,59 +951,13 @@
       ctx.restore();
     }
 
-    function wrapText(text, x, y, maxWidth, lineHeight) {
-      let curY = y;
-      text.split('\n').forEach(p => {
-        if (!p.trim()) { curY += lineHeight * 0.6; return; }
-        let line = '';
-        p.split(' ').forEach(word => {
-          const test = line ? line + ' ' + word : word;
-          if (ctx.measureText(test).width > maxWidth && line) {
-            ctx.fillText(line, x, curY); curY += lineHeight; line = word;
-          } else line = test;
-        });
-        if (line) { ctx.fillText(line, x, curY); curY += lineHeight; }
-        curY += 8;
-      });
-    }
-
-    function wrapTextCentered(text, x, y, maxWidth, lineHeight) {
-      let curY = y;
-      ctx.textAlign = "center";
-      text.split('\n').forEach(p => {
-        if (!p.trim()) { curY += lineHeight * 0.6; return; }
-        let line = '';
-        p.split(' ').forEach(word => {
-          const test = line ? line + ' ' + word : word;
-          if (ctx.measureText(test).width > maxWidth && line) {
-            ctx.fillText(line, x, curY); curY += lineHeight; line = word;
-          } else line = test;
-        });
-        if (line) { ctx.fillText(line, x, curY); curY += lineHeight; }
-        curY += 10;
-      });
-    }
-
-    function drawNextArrow(y) {
-      const arrowX = canvasWidth - 44;
-      ctx.save();
-      ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-      ctx.beginPath(); ctx.arc(arrowX, y, 26, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 4.5; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(arrowX - 5, y - 9); ctx.lineTo(arrowX + 4, y); ctx.lineTo(arrowX - 5, y + 9); ctx.stroke();
-      ctx.restore();
-    }
-
     function isTopLeftBright() {
       try {
         const sample = ctx.getImageData(64, 56, 260, 100).data;
         let sum = 0;
         let count = 0;
         for (let i = 0; i < sample.length; i += 16) {
-          const r = sample[i];
-          const g = sample[i + 1];
-          const b = sample[i + 2];
-          sum += (0.299 * r + 0.587 * g + 0.114 * b);
+          sum += (0.299 * sample[i] + 0.587 * sample[i + 1] + 0.114 * sample[i + 2]);
           count++;
         }
         return count > 0 ? (sum / count) > 150 : false;
@@ -1145,17 +966,14 @@
       }
     }
 
-    function drawKhaowangLogo(isWhiteBg) {
+    function drawKhaowangLogo() {
       const x = 64;
       const y = 56;
       const label = "เขาวังเดลี่";
       const fontFamily = selectFont ? selectFont.value : "Prompt";
-      const styleMode = document.getElementById('selectLogoStyle')?.value || 'auto';
-
-      let resolvedStyle = styleMode;
-      if (styleMode === 'auto') {
-        resolvedStyle = (isWhiteBg || isTopLeftBright()) ? 'style3' : 'style1';
-      }
+      const resolvedStyle = currentLogoMode === 'auto'
+        ? (isTopLeftBright() ? 'style3' : 'style1')
+        : currentLogoMode;
 
       ctx.save();
       ctx.textAlign = "left";
@@ -1164,7 +982,7 @@
       const textW = ctx.measureText(label).width;
 
       if (resolvedStyle === 'style1') {
-        // แบบที่ 1: ตัวอักษรขาวล้วน + ม่านไล่เฉดดำด้านบน (ไม่มีกล่อง/ไม่มีกรอบ)
+        // แบบที่ 1: ตัวอักษรขาว + ม่านไล่เฉดดำด้านบน
         const scrim = ctx.createLinearGradient(0, 0, 0, 320);
         scrim.addColorStop(0, "rgba(0, 0, 0, 0.82)");
         scrim.addColorStop(0.55, "rgba(0, 0, 0, 0.34)");
@@ -1177,7 +995,7 @@
         ctx.fillStyle = "#ffffff";
         ctx.fillText(label, x, y + 36);
       } else {
-        // แบบที่ 3: Frosted Tag ฝ้าขาวขุ่นโปร่งแสง + ขอบบางขาว + ตัวอักษรดำเข้ม
+        // แบบที่ 3: Frosted Tag ฝ้าขาวขุ่นโปร่งแสง + ตัวอักษรดำเข้ม
         const padX = 24;
         const boxH = 76;
         const boxW = textW + padX * 2;
@@ -1187,7 +1005,6 @@
         ctx.roundRect(x, y, boxW, boxH, radius);
         ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
         ctx.fill();
-
         ctx.lineWidth = 2;
         ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
         ctx.stroke();
@@ -1197,7 +1014,6 @@
         ctx.fillStyle = "#0f172a";
         ctx.fillText(label, x + padX, y + boxH / 2 + 1);
       }
-
       ctx.restore();
     }
 
@@ -1228,7 +1044,6 @@
 
       ctx.font = `600 ${creditFontSize}px 'Prompt', sans-serif`;
       const textWidth = ctx.measureText(credit.toUpperCase()).width;
-
       const isVertical = ['vertical-right-bottom', 'vertical-right-top', 'anchor-mid-right', 'anchor-mid-left'].includes(pos);
 
       if (isVertical) {
@@ -1383,11 +1198,7 @@
 
     sliderZoom.addEventListener('input', (e) => { syncZoomUI(e.target.value); render(); });
     quickSliderZoom.addEventListener('input', (e) => { syncZoomUI(e.target.value); render(); });
-
-    sliderWebpQuality.addEventListener('input', (e) => {
-      webpQualityVal.textContent = `${e.target.value}%`;
-      updateWebpSizeEstimate();
-    });
+    sliderWebpQuality.addEventListener('input', (e) => { webpQualityVal.textContent = `${e.target.value}%`; updateWebpSizeEstimate(); });
 
     document.getElementById('btnResetPhotoPos').addEventListener('click', () => {
       imgOffsetX = 0; imgOffsetY = 0; imgRotation = 0;
@@ -1395,7 +1206,7 @@
       document.getElementById('sliderRotate').value = "0";
       document.getElementById('rotateVal').textContent = "0°";
       render();
-      showToast("รีเซ็ตตำแหน่งและขนาดภาพแล้ว");
+      showToast("รีเซ็ตตำแหน่งภาพแล้ว");
     });
 
     sliderLine1Size.addEventListener('input', (e) => { line1SizeVal.textContent = e.target.value + 'px'; render(); });
@@ -1407,24 +1218,6 @@
     sliderCreditOpacity.addEventListener('input', (e) => { creditOpacityVal.textContent = e.target.value + '%'; render(); });
     sliderCreditOffsetX.addEventListener('input', (e) => { creditOffsetXVal.textContent = e.target.value; render(); });
     sliderCreditOffsetY.addEventListener('input', (e) => { creditOffsetYVal.textContent = e.target.value; render(); });
-
-    const sliderSplitRatio = document.getElementById('sliderSplitRatio');
-    const splitRatioVal = document.getElementById('splitRatioVal');
-    if (sliderSplitRatio) {
-      sliderSplitRatio.addEventListener('input', (e) => {
-        if (splitRatioVal) splitRatioVal.textContent = e.target.value + '%';
-        render();
-      });
-    }
-
-    const sliderSplitFontSize = document.getElementById('sliderSplitFontSize');
-    const splitFontSizeVal = document.getElementById('splitFontSizeVal');
-    if (sliderSplitFontSize) {
-      sliderSplitFontSize.addEventListener('input', (e) => {
-        if (splitFontSizeVal) splitFontSizeVal.textContent = e.target.value + 'px';
-        render();
-      });
-    }
 
     selectCreditPos.addEventListener('change', (e) => {
       sliderCreditOffsetX.value = 0; sliderCreditOffsetY.value = 0;
@@ -1444,20 +1237,11 @@
       render();
     });
 
-    document.getElementById('btnSplitAddBullet').addEventListener('click', () => {
-      const el = document.getElementById('inputSplitText');
-      el.value += (el.value.endsWith('\n') || !el.value ? '' : '\n') + '• ';
-      el.focus();
-      render();
-    });
-
     [
       'inputLine1', 'inputLine2', 'inputLine3', 'inputLine4',
       'inputLine1Color', 'inputLine2Color', 'inputLine3Color', 'inputLine4Color',
-      'checkAccentBar', 'inputAccentColor', 'selectFont',
-      'inputSplitText', 'selectSplitOrder', 'selectSplitTheme', 'checkSplitArrow',
-      'inputCleanText', 'inputQuoteBody', 'inputQuoteAuthor', 'inputQuoteRole',
-      'inputLocName', 'inputLocDate', 'selectLogoOption', 'selectLogoStyle',
+      'checkAccentBar', 'inputAccentColor', 'checkShowDate', 'inputCoverDate', 'selectFont',
+      'inputLocName', 'inputLocDate',
       'inputCredit', 'selectCreditPos', 'selectCreditStyle', 'selectCreditBlend'
     ].forEach(id => {
       const el = document.getElementById(id);
@@ -1475,7 +1259,7 @@
       if (format === 'webp') {
         const q = getWebpQuality();
         link.href = canvas.toDataURL('image/webp', q);
-        if (!silent) showToast(`ดาวน์โหลด WebP (คุณภาพ ${Math.round(q * 100)}%) สำเร็จ!`);
+        if (!silent) showToast(`ดาวน์โหลด WebP (${Math.round(q * 100)}%) สำเร็จ!`);
       } else if (format === 'png') {
         link.href = canvas.toDataURL('image/png');
         if (!silent) showToast("ดาวน์โหลด PNG สำเร็จ!");
@@ -1505,7 +1289,7 @@
           applyRatioDimensions(prevRatio);
           updateControlPanels();
           render();
-          showToast(`ส่งออกครบชุดแล้ว (16:9 WebP ${Math.round(getWebpQuality() * 100)}% + 4:5 JPG)`);
+          showToast(`ส่งออกครบชุดแล้ว (16:9 WebP + 4:5 JPG)`);
         }, 300);
       }, 300);
     });
@@ -1536,14 +1320,15 @@
       off.width = 1080; off.height = 1350;
       const octx = off.getContext('2d');
       const g = octx.createLinearGradient(0, 0, 0, off.height);
-      g.addColorStop(0, '#1c2430');
-      g.addColorStop(0.5, '#2e3b4e');
-      g.addColorStop(1, '#475b77');
+      g.addColorStop(0, '#334155');
+      g.addColorStop(0.55, '#475569');
+      g.addColorStop(1, '#64748b');
       octx.fillStyle = g;
       octx.fillRect(0, 0, off.width, off.height);
 
       newsImage.onload = () => {
         isNewsImageLoaded = true;
+        syncLogoModalUI();
         updateControlPanels();
         render();
       };
