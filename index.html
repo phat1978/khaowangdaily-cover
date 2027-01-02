@@ -1025,54 +1025,58 @@
       ctx.restore();
     }
 
-    function drawKhaowangLogo() {
-      const x = 48;
-      const y = 44;
-      const label = "เขาวังเดลี่";
-      const fontFamily = selectFont ? selectFont.value : "Prompt";
-      const resolvedStyle = currentLogoMode === 'auto'
-        ? (kwdToneState.topTone === 'light' ? 'style3' : 'style1')
-        : currentLogoMode;
+   function drawKhaowangLogo() {
+  const scale = canvasHeight / 1350; // อิงฐาน 1080x1350
+  const x = Math.round(48 * scale);
+  const y = Math.round(44 * scale);
+  const label = "เขาวังเดลี่";
+  const fontFamily = selectFont ? selectFont.value : "Prompt";
+  const resolvedStyle = currentLogoMode === 'auto'
+    ? (kwdToneState.topTone === 'light' ? 'style3' : 'style1')
+    : currentLogoMode;
 
-      ctx.save();
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.font = `800 38px '${fontFamily}', 'Kanit', sans-serif`;
-      const textW = ctx.measureText(label).width;
+  const fontSize = Math.round(33 * scale); // ลดจาก 38px -> 33px
+  const padX = Math.round(16 * scale);
+  const boxH = Math.round(48 * scale); // ลดความสูงกล่องให้ padding บน-ล่างกระชับขึ้น
+  const radius = Math.round(6 * scale); // คงมุม 6px ตาม Frosted Tag
 
-      if (resolvedStyle === 'style1') {
-        const scrim = ctx.createLinearGradient(0, 0, 0, 290);
-        scrim.addColorStop(0, "rgba(0, 0, 0, 0.82)");
-        scrim.addColorStop(0.55, "rgba(0, 0, 0, 0.34)");
-        scrim.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = scrim;
-        ctx.fillRect(0, 0, canvasWidth, 290);
+  ctx.save();
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.font = `700 ${fontSize}px '${fontFamily}', 'Kanit', sans-serif`;
+  const textW = ctx.measureText(label).width;
 
-        ctx.shadowColor = "rgba(0, 0, 0, 0.92)";
-        ctx.shadowBlur = 14;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(label, x, y + 31);
-      } else {
-        const padX = 18;
-        const boxH = 62;
-        const boxW = textW + padX * 2;
-        const radius = 6;
+  if (resolvedStyle === 'style1') {
+    const scrimH = Math.round(250 * scale);
+    const scrim = ctx.createLinearGradient(0, 0, 0, scrimH);
+    scrim.addColorStop(0, "rgba(0, 0, 0, 0.78)");
+    scrim.addColorStop(0.55, "rgba(0, 0, 0, 0.30)");
+    scrim.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, canvasWidth, scrimH);
 
-        ctx.beginPath();
-        ctx.roundRect(x, y, boxW, boxH, radius);
-        ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
-        ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.94)";
-        ctx.stroke();
+    ctx.shadowColor = "rgba(0, 0, 0, 0.88)";
+    ctx.shadowBlur = Math.round(12 * scale);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(label, x, y + boxH / 2 + 1 * scale);
+  } else {
+    const boxW = textW + padX * 2;
 
-        ctx.shadowColor = "rgba(0, 0, 0, 0.1)";
-        ctx.shadowBlur = 3;
-        ctx.fillStyle = "#0f172a";
-        ctx.fillText(label, x + padX, y + boxH / 2 + 1);
-      }
-      ctx.restore();
-    }
+    ctx.beginPath();
+    ctx.roundRect(x, y, boxW, boxH, radius);
+    ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+    ctx.fill();
+    ctx.lineWidth = 1.25 * scale;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.stroke();
+
+    ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
+    ctx.shadowBlur = 2 * scale;
+    ctx.fillStyle = "#0f172a";
+    ctx.fillText(label, x + padX, y + boxH / 2 + 1 * scale);
+  }
+  ctx.restore();
+}
 
     function drawCredit() {
       const credit = inputCredit.value.trim();
