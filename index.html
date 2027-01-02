@@ -55,7 +55,6 @@
     </div>
 
     <div class="flex items-center gap-2">
-      <!-- ปุ่มเปิดโมดัลเลือกแบบโลโก้ 4:5 (สไตล์เดลินิวส์) -->
       <button type="button" id="btnOpenLogoModal" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl text-zinc-800 bg-white hover:bg-zinc-100 border border-zinc-300 transition shadow-sm active:scale-95" title="เลือกแบบโลโก้บนภาพ 4:5">
         <i data-lucide="shield" class="w-3.5 h-3.5 text-[#b31929]"></i>
         <span id="logoModalBtnLabel">แบบที่ 1 / 3 ▾</span>
@@ -201,7 +200,6 @@
 
         <!-- TAB 2: TEXT -->
         <div id="tabPanelText" class="tab-panel hidden space-y-3.5">
-          <!-- COVER PANEL (4:5) -->
           <div id="panelCover" class="space-y-3">
             <div class="flex items-center justify-between">
               <label class="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
@@ -227,7 +225,6 @@
               <input type="color" id="inputAccentColor" value="#b31929" class="w-6 h-6 rounded cursor-pointer bg-transparent border-0">
             </div>
 
-            <!-- วันที่ (Optional - ค่าเริ่มต้นปิดไว้) -->
             <div class="bg-white p-2.5 rounded-xl border border-zinc-200 space-y-2 text-xs">
               <label class="inline-flex items-center gap-2 cursor-pointer text-zinc-700 font-medium">
                 <input type="checkbox" id="checkShowDate" class="accent-[#b31929] w-4 h-4 rounded">
@@ -236,7 +233,6 @@
               <input type="text" id="inputCoverDate" value="2 ม.ค. 2570" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-2.5 py-1.5 text-xs text-zinc-800 focus:outline-none focus:border-[#b31929]" placeholder="เช่น 2 ม.ค. 2570">
             </div>
 
-            <!-- บรรทัด 1 -->
             <div class="space-y-1.5 bg-white p-2.5 rounded-xl border border-zinc-200">
               <div class="flex items-center justify-between">
                 <span class="text-xs text-zinc-700 font-semibold">บรรทัดที่ 1</span>
@@ -249,7 +245,6 @@
               <input type="text" id="inputLine1" value="รื้อจริง เคลียร์จริง 500 เมตร" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900">
             </div>
 
-            <!-- บรรทัด 2 -->
             <div class="space-y-1.5 bg-white p-2.5 rounded-xl border border-zinc-200">
               <div class="flex items-center justify-between">
                 <span class="text-xs text-zinc-700 font-semibold">บรรทัดที่ 2</span>
@@ -262,7 +257,6 @@
               <input type="text" id="inputLine2" value="สายสื่อสารซอยวัดยาง" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900">
             </div>
 
-            <!-- บรรทัด 3 -->
             <div class="space-y-1.5 bg-white p-2.5 rounded-xl border border-zinc-200">
               <div class="flex items-center justify-between">
                 <span class="text-xs text-zinc-700 font-semibold">บรรทัดที่ 3</span>
@@ -275,7 +269,6 @@
               <input type="text" id="inputLine3" value="จบปัญหาสายรกตา?" class="w-full bg-zinc-50 border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-900">
             </div>
 
-            <!-- บรรทัด 4 -->
             <div class="space-y-1.5 bg-white p-2.5 rounded-xl border border-zinc-200">
               <div class="flex items-center justify-between">
                 <span class="text-xs text-zinc-500 font-semibold">บรรทัดที่ 4 (เว้นว่างได้)</span>
@@ -308,7 +301,6 @@
             </div>
           </div>
 
-          <!-- แจ้งเตือนเมื่อเลือกสัดส่วนคลีน (16:9, 3:2, 1:1) -->
           <div id="cleanRatioNotice" class="hidden p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-xs text-emerald-900 space-y-1.5">
             <div class="font-bold flex items-center gap-1.5">
               <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
@@ -317,7 +309,6 @@
             <p class="text-[11px] text-emerald-800">สัดส่วน 16:9 / 3:2 / 1:1 ไม่มีพาดหัวและโลโก้ มีเพียงเครดิตภาพเล็กๆ หากต้องการใส่พาดหัวให้สลับเป็น 4:5</p>
           </div>
 
-          <!-- LOCATION PANEL -->
           <div id="panelLocation" class="hidden space-y-3 p-3.5 rounded-2xl border border-zinc-200 bg-white">
             <label class="text-xs font-bold text-zinc-700">สถานที่และวันที่รายงานข่าว</label>
             <div class="space-y-2">
@@ -357,6 +348,36 @@
             </div>
           </div>
 
+          <!-- Dual-Zone Auto/Lock Tone Controls -->
+          <div class="space-y-2.5 bg-white p-3.5 rounded-xl border border-zinc-200" id="kwdToneToolbar">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
+                <i data-lucide="sun-medium" class="w-4 h-4 text-[#b31929]"></i> โทนแสงแยก 2 โซน
+              </label>
+              <span class="text-[10px] text-zinc-400">ซ้ายบน / ขอบขวา</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-zinc-600 font-medium shrink-0">โลโก้บน</span>
+              <div class="inline-flex rounded-lg border border-zinc-200 overflow-hidden bg-zinc-50">
+                <button type="button" class="tone-lock-btn px-2.5 py-1 text-[11px] font-semibold bg-[#b31929] text-white" data-zone="top" data-mode="auto">Auto</button>
+                <button type="button" class="tone-lock-btn px-2.5 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 border-l border-zinc-200" data-zone="top" data-mode="dark">Dark</button>
+                <button type="button" class="tone-lock-btn px-2.5 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 border-l border-zinc-200" data-zone="top" data-mode="light">Light</button>
+              </div>
+              <span id="kwdTopToneBadge" class="font-mono text-[10px] text-zinc-500 w-20 text-right">AUTO·dark</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="text-zinc-600 font-medium shrink-0">ลายน้ำขวา</span>
+              <div class="inline-flex rounded-lg border border-zinc-200 overflow-hidden bg-zinc-50">
+                <button type="button" class="tone-lock-btn px-2.5 py-1 text-[11px] font-semibold bg-[#b31929] text-white" data-zone="wm" data-mode="auto">Auto</button>
+                <button type="button" class="tone-lock-btn px-2.5 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 border-l border-zinc-200" data-zone="wm" data-mode="dark">Dark</button>
+                <button type="button" class="tone-lock-btn px-2.5 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 border-l border-zinc-200" data-zone="wm" data-mode="light">Light</button>
+              </div>
+              <span id="kwdWmToneBadge" class="font-mono text-[10px] text-zinc-500 w-20 text-right">AUTO·dark</span>
+            </div>
+          </div>
+
           <div class="space-y-3 bg-white p-3.5 rounded-xl border border-zinc-200">
             <div class="flex items-center justify-between">
               <label class="text-xs text-zinc-700 font-bold flex items-center gap-1.5">
@@ -384,7 +405,8 @@
               <div>
                 <label class="text-[11px] text-zinc-500 block mb-1">สี & แถบรอง</label>
                 <select id="selectCreditStyle" class="w-full bg-zinc-50 border border-zinc-300 rounded-xl px-2 py-1.5 text-xs text-zinc-800 focus:outline-none">
-                  <option value="white-plain" selected>ตัวขาว (เงาดำ)</option>
+                  <option value="auto-zone" selected>ตามแสงโซนขวา (Auto/Lock)</option>
+                  <option value="white-plain">ตัวขาว (เงาดำ)</option>
                   <option value="black-plain">ตัวดำ (เงาขาว)</option>
                   <option value="white-badge">ตัวขาว + แถบดำ</option>
                   <option value="black-badge">ตัวดำ + แถบขาว</option>
@@ -483,7 +505,7 @@
     </aside>
   </main>
 
-  <!-- MODAL เลือกแบบโลโก้บนภาพ 4:5 (สไตล์เดลินิวส์) -->
+  <!-- MODAL เลือกแบบโลโก้บนภาพ 4:5 -->
   <div id="logoStyleModal" class="fixed inset-0 z-50 bg-zinc-900/40 backdrop-blur-[2px] flex items-center justify-center p-4 hidden">
     <div class="bg-white border border-zinc-200 rounded-3xl shadow-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -495,7 +517,6 @@
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <!-- Auto -->
         <button type="button" data-logo-style="auto" class="logo-card-btn p-2.5 rounded-2xl border-2 border-[#b31929] bg-rose-50/50 text-left space-y-2 transition">
           <div class="h-24 rounded-xl bg-gradient-to-b from-slate-700 to-slate-400 p-2 flex items-start">
             <span class="text-[11px] font-bold text-white drop-shadow">เขาวังเดลี่</span>
@@ -504,7 +525,6 @@
           <div class="text-[10px] text-zinc-500 text-center leading-tight">สลับ 1/3 ตามแสง</div>
         </button>
 
-        <!-- Style 1 -->
         <button type="button" data-logo-style="style1" class="logo-card-btn p-2.5 rounded-2xl border border-zinc-200 bg-white hover:bg-zinc-50 text-left space-y-2 transition">
           <div class="h-24 rounded-xl bg-gradient-to-b from-zinc-900 via-zinc-700 to-zinc-500 p-2 flex items-start">
             <span class="text-[11px] font-bold text-white drop-shadow">เขาวังเดลี่</span>
@@ -513,7 +533,6 @@
           <div class="text-[10px] text-zinc-500 text-center leading-tight">ขาว + ม่านดำ</div>
         </button>
 
-        <!-- Style 3 -->
         <button type="button" data-logo-style="style3" class="logo-card-btn p-2.5 rounded-2xl border border-zinc-200 bg-white hover:bg-zinc-50 text-left space-y-2 transition">
           <div class="h-24 rounded-xl bg-gradient-to-b from-sky-200 to-zinc-200 p-2 flex items-start">
             <span class="text-[11px] font-bold text-zinc-900 bg-white/75 border border-white px-2 py-0.5 rounded-[4px]">เขาวังเดลี่</span>
@@ -522,7 +541,6 @@
           <div class="text-[10px] text-zinc-500 text-center leading-tight">Frosted 6px</div>
         </button>
 
-        <!-- Hide -->
         <button type="button" data-logo-style="hide" class="logo-card-btn p-2.5 rounded-2xl border border-zinc-200 bg-white hover:bg-zinc-50 text-left space-y-2 transition">
           <div class="h-24 rounded-xl bg-zinc-100 border border-dashed border-zinc-300 flex items-center justify-center">
             <span class="text-[10px] text-zinc-400">ไม่มีโลโก้</span>
@@ -567,6 +585,17 @@
     let currentLogoMode = "auto";
     let canvasWidth = 1080;
     let canvasHeight = 1350;
+
+    // Dual-zone tone state (ซ้ายบนคุมโลโก้, ขอบขวาคุมลายน้ำแนวตั้ง)
+    const kwdToneState = {
+      topMode: 'auto',          // 'auto' | 'dark' | 'light'
+      wmMode: 'auto',           // 'auto' | 'dark' | 'light'
+      detectedTopTone: 'dark',
+      detectedWmTone: 'dark',
+      topTone: 'dark',
+      wmTone: 'dark',
+      threshold: 150,
+    };
 
     let newsImage = new Image();
     let isNewsImageLoaded = false;
@@ -759,6 +788,49 @@
       });
     }
 
+    // Dual-zone luminance measurement from rendered canvas (after photo is drawn)
+    function measureCanvasRegionLuma(x, y, w, h) {
+      try {
+        const sx = Math.max(0, Math.floor(x));
+        const sy = Math.max(0, Math.floor(y));
+        const sw = Math.max(1, Math.min(canvasWidth - sx, Math.floor(w)));
+        const sh = Math.max(1, Math.min(canvasHeight - sy, Math.floor(h)));
+        const data = ctx.getImageData(sx, sy, sw, sh).data;
+        let sum = 0;
+        let count = 0;
+        for (let i = 0; i < data.length; i += 16) {
+          sum += (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]);
+          count++;
+        }
+        return count > 0 ? sum / count : 100;
+      } catch {
+        return 100;
+      }
+    }
+
+    function syncToneToolbarUI() {
+      document.querySelectorAll('.tone-lock-btn[data-zone]').forEach(btn => {
+        const activeMode = btn.dataset.zone === 'top' ? kwdToneState.topMode : kwdToneState.wmMode;
+        const isActive = btn.dataset.mode === activeMode;
+        btn.className = isActive
+          ? `tone-lock-btn px-2.5 py-1 text-[11px] font-semibold bg-[#b31929] text-white ${btn.dataset.mode !== 'auto' ? 'border-l border-[#b31929]' : ''}`
+          : `tone-lock-btn px-2.5 py-1 text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 ${btn.dataset.mode !== 'auto' ? 'border-l border-zinc-200' : ''}`;
+      });
+
+      const topBadge = document.getElementById('kwdTopToneBadge');
+      const wmBadge = document.getElementById('kwdWmToneBadge');
+      if (topBadge) topBadge.textContent = `${kwdToneState.topMode.toUpperCase()}·${kwdToneState.topTone}`;
+      if (wmBadge) wmBadge.textContent = `${kwdToneState.wmMode.toUpperCase()}·${kwdToneState.wmTone}`;
+    }
+
+    document.getElementById('kwdToneToolbar')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tone-lock-btn[data-zone][data-mode]');
+      if (!btn) return;
+      if (btn.dataset.zone === 'top') kwdToneState.topMode = btn.dataset.mode;
+      else kwdToneState.wmMode = btn.dataset.mode;
+      render();
+    });
+
     document.querySelectorAll('.tpl-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         currentTpl = btn.dataset.tpl;
@@ -814,11 +886,20 @@
         renderCoverTemplate();
       }
 
+      // Measure both zones on raw photo layer before overlays
+      const topLuma = measureCanvasRegionLuma(40, 36, canvasWidth * 0.30, canvasHeight * 0.16);
+      const rightLuma = measureCanvasRegionLuma(canvasWidth * 0.85, canvasHeight * 0.14, canvasWidth * 0.14, canvasHeight * 0.56);
+      kwdToneState.detectedTopTone = topLuma > kwdToneState.threshold ? 'light' : 'dark';
+      kwdToneState.detectedWmTone = rightLuma > kwdToneState.threshold ? 'light' : 'dark';
+      kwdToneState.topTone = kwdToneState.topMode === 'auto' ? kwdToneState.detectedTopTone : kwdToneState.topMode;
+      kwdToneState.wmTone = kwdToneState.wmMode === 'auto' ? kwdToneState.detectedWmTone : kwdToneState.wmMode;
+
       if (currentRatio === "4:5" && currentLogoMode !== 'hide') {
         drawKhaowangLogo();
       }
 
       drawCredit();
+      syncToneToolbarUI();
       updateWebpSizeEstimate();
     }
 
@@ -944,28 +1025,13 @@
       ctx.restore();
     }
 
-    function isTopLeftBright() {
-      try {
-        const sample = ctx.getImageData(48, 44, 240, 80).data;
-        let sum = 0;
-        let count = 0;
-        for (let i = 0; i < sample.length; i += 16) {
-          sum += (0.299 * sample[i] + 0.587 * sample[i + 1] + 0.114 * sample[i + 2]);
-          count++;
-        }
-        return count > 0 ? (sum / count) > 150 : false;
-      } catch (err) {
-        return false;
-      }
-    }
-
     function drawKhaowangLogo() {
       const x = 48;
       const y = 44;
       const label = "เขาวังเดลี่";
       const fontFamily = selectFont ? selectFont.value : "Prompt";
       const resolvedStyle = currentLogoMode === 'auto'
-        ? (isTopLeftBright() ? 'style3' : 'style1')
+        ? (kwdToneState.topTone === 'light' ? 'style3' : 'style1')
         : currentLogoMode;
 
       ctx.save();
@@ -1017,7 +1083,10 @@
         ? Math.max(10, Math.round(parseInt(sliderCreditSize.value, 10) * 0.72))
         : parseInt(sliderCreditSize.value, 10);
       const pos = selectCreditPos.value;
-      const style = selectCreditStyle.value;
+      const rawStyle = selectCreditStyle.value;
+      const style = rawStyle === 'auto-zone'
+        ? (kwdToneState.wmTone === 'light' ? 'black-plain' : 'white-plain')
+        : rawStyle;
       const opacity = parseInt(sliderCreditOpacity.value, 10) / 100;
       const blendMode = selectCreditBlend.value;
       const offsetX = parseInt(sliderCreditOffsetX.value, 10);
