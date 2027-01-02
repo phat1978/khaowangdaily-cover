@@ -52,7 +52,7 @@
     }
     @media (min-width: 1024px) {
       #coverCanvas {
-        max-height: 71vh !important;
+        max-height: 78vh !important;
         max-width: 95% !important;
       }
     }
@@ -105,7 +105,7 @@
   <main class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
 
     <!-- LEFT PANEL: Canvas Viewport -->
-    <section id="workspaceSection" class="w-full lg:flex-1 bg-slate-950 p-2 sm:p-4 lg:p-5 flex flex-col items-center justify-center relative border-b lg:border-b-0 lg:border-r border-slate-800/80 shrink-0">
+    <section id="workspaceSection" class="w-full lg:flex-1 bg-slate-950 p-2 sm:p-4 lg:p-6 flex flex-col items-center justify-center relative border-b lg:border-b-0 lg:border-r border-slate-800/80 shrink-0">
 
       <div class="w-full flex items-center justify-between mb-2 text-xs text-slate-400 px-3 max-w-5xl">
         <div class="flex items-center gap-2">
@@ -117,27 +117,6 @@
         </div>
         <div id="canvasDimensionBadge" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 font-mono text-[11px] sm:text-xs">
           1080 × 1350 px (4:5)
-        </div>
-      </div>
-
-      <!-- LOGO QUICK BAR (ABOVE CANVAS, LEFT PANEL) -->
-      <div id="logoControlsBox" class="w-full max-w-5xl mb-2 px-3 py-1.5 rounded-xl bg-slate-900/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-        <div class="flex items-center gap-2 text-slate-200 font-semibold">
-          <i data-lucide="shield" class="w-4 h-4 text-[#b31929]"></i>
-          <span>โลโก้เขาวังเดลี่</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="selectLogoOption" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
-            <option value="show" selected>แสดงซ้ายบน</option>
-            <option value="hide">ซ่อนโลโก้</option>
-          </select>
-
-          <select id="selectLogoStyle" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
-            <option value="auto" selected>อัตโนมัติ (1 หรือ 3)</option>
-            <option value="style1">แบบที่ 1: ขาว + ม่านดำ</option>
-            <option value="style3">แบบที่ 3: Frosted Tag</option>
-          </select>
         </div>
       </div>
 
@@ -436,7 +415,7 @@
           </div>
         </div>
 
-        <!-- TAB 3: MEDIA & CREDIT -->
+        <!-- TAB 3: MEDIA, LOGO & CREDIT -->
         <div id="tabPanelMedia" class="tab-panel hidden space-y-4">
           <!-- PHOTO TOOLS -->
           <div id="photoControlsBox" class="space-y-3 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
@@ -461,6 +440,28 @@
                 <span id="zoomVal" class="font-mono text-slate-300">100%</span>
               </div>
               <input id="sliderZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-full accent-rose-600 h-1 bg-slate-800 rounded">
+            </div>
+          </div>
+
+          <!-- LOGO SETTINGS -->
+          <div id="logoControlsBox" class="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-xs text-slate-200 font-semibold flex items-center gap-1.5">
+                <i data-lucide="shield" class="w-4 h-4 text-[#b31929]"></i>
+                <span>แสดงโลโก้เขาวังเดลี่</span>
+              </label>
+              <select id="selectLogoOption" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
+                <option value="show" selected>แสดงซ้ายบน</option>
+                <option value="hide">ซ่อนโลโก้</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">สไตล์โลโก้บนภาพ</span>
+              <select id="selectLogoStyle" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none">
+                <option value="auto" selected>อัตโนมัติ (1 หรือ 3 ตามแสง)</option>
+                <option value="style1">แบบที่ 1: ขาว + ม่านดำไล่เฉด</option>
+                <option value="style3">แบบที่ 3: Frosted Tag ฝ้าขาวขุ่น</option>
+              </select>
             </div>
           </div>
 
@@ -1163,6 +1164,7 @@
       const textW = ctx.measureText(label).width;
 
       if (resolvedStyle === 'style1') {
+        // แบบที่ 1: ตัวอักษรขาวล้วน + ม่านไล่เฉดดำด้านบน (ไม่มีกล่อง/ไม่มีกรอบ)
         const scrim = ctx.createLinearGradient(0, 0, 0, 320);
         scrim.addColorStop(0, "rgba(0, 0, 0, 0.82)");
         scrim.addColorStop(0.55, "rgba(0, 0, 0, 0.34)");
@@ -1175,6 +1177,7 @@
         ctx.fillStyle = "#ffffff";
         ctx.fillText(label, x, y + 36);
       } else {
+        // แบบที่ 3: Frosted Tag ฝ้าขาวขุ่นโปร่งแสง + ขอบบางขาว + ตัวอักษรดำเข้ม
         const padX = 24;
         const boxH = 76;
         const boxW = textW + padX * 2;
