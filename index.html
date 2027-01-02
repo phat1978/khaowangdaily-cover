@@ -823,11 +823,11 @@
       updateWebpSizeEstimate();
     }
 
-    function renderCoverTemplate() {
+    () {
       drawPhoto(0, 0, canvasWidth, canvasHeight);
 
       if (currentRatio === "4:5") {
-        const grad = ctx.createLinearGradient(0, coverPos === 'top' ? 0 : canvasHeight, 0, coverPos === 'top' ? canvasHeight * 0.6 : canvasHeight * 0.4);
+        const grad = ctx.createLinearGradient(0, coverPos === 'top' ? 0 : canvasHeight, 0, coverPos === 'top' ? canvasHeight * 0.6 : canvasHeight * 0.45);
         grad.addColorStop(0, "rgba(0,0,0,0.92)");
         grad.addColorStop(0.7, "rgba(0,0,0,0.42)");
         grad.addColorStop(1, "rgba(0,0,0,0)");
@@ -853,20 +853,18 @@
           const blockTotalH = textTotalH + dateH;
 
           const startY = coverPos === 'top'
-            ? (205 + yOffset)
-            : (canvasHeight - 160 - blockTotalH + yOffset);
+       ? (185 + yOffset)
+       : (canvasHeight - 135 - blockTotalH + yOffset);
           const showBar = checkAccentBar.checked;
           const barWidth = 34;
           const textX = showBar ? (barWidth + 34) : 64;
 
           if (showBar) {
-            ctx.fillStyle = inputAccentColor.value;
-            if (coverPos === 'top') {
-              ctx.fillRect(0, startY - 10, barWidth, blockTotalH + 20);
-            } else {
-              const bottomEdge = canvasHeight - 135 + yOffset;
-              const barHeight = Math.max(blockTotalH + 24, bottomEdge - startY);
-              ctx.fillRect(0, startY - 10, barWidth, barHeight);
+       ctx.fillStyle = inputAccentColor.value;
+       const barTop = startY - 8;
+       const barHeight = Math.max(48, blockTotalH + 6);
+       ctx.fillRect(0, barTop, barWidth, barHeight);
+     } barWidth, barHeight);
             }
           }
 
